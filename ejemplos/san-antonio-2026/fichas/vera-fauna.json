@@ -1,0 +1,92 @@
+{
+  "artista": "VERA FAUNA",
+  "version_rider": null,
+  "formacion": [],
+  "num_personas_gira": null,
+  "contactos": [],
+  "tecnicos_propios": {
+    "sonido_foh": null,
+    "monitores": null,
+    "luces": null,
+    "video": null,
+    "realizacion": null,
+    "backline": null,
+    "radiofrecuencia": null,
+    "stage_manager": null,
+    "notas": null
+  },
+  "escenario_minimo": null,
+  "tarimas": [
+    {
+      "uso": "Batería",
+      "ancho_m": 2.0,
+      "fondo_m": 2.0,
+      "alto_cm": 40.0,
+      "cantidad": 1,
+      "con_ruedas": false,
+      "proveedor": "FESTIVAL",
+      "notas": null
+    },
+    {
+      "uso": "Teclados",
+      "ancho_m": 2.0,
+      "fondo_m": 2.0,
+      "alto_cm": 40.0,
+      "cantidad": 1,
+      "con_ruedas": false,
+      "proveedor": "FESTIVAL",
+      "notas": null
+    },
+    {
+      "uso": "Guitarra / bajo",
+      "ancho_m": 3.0,
+      "fondo_m": 2.0,
+      "alto_cm": 40.0,
+      "cantidad": 1,
+      "con_ruedas": false,
+      "proveedor": "FESTIVAL",
+      "notas": null
+    }
+  ],
+  "sonido": {
+    "mesa_foh": null,
+    "mesa_monitores": null,
+    "sistema_pa": null,
+    "input_list": [],
+    "monitores": [],
+    "inalambricos": [],
+    "mangueras_y_cableado": [],
+    "infra_escenario": null,
+    "otros": []
+  },
+  "iluminacion": {
+    "trae_show_propio": false,
+    "mesa": null,
+    "equipos": [],
+    "floor_pack": [],
+    "rigging_puntos": [],
+    "humo": [],
+    "seguimiento": null,
+    "notas": null
+  },
+  "video": {
+    "pantallas": [],
+    "senal": [],
+    "contenido": null,
+    "realizacion_camaras": [],
+    "notas": null
+  },
+  "backline": [],
+  "sfx": [],
+  "corriente": [],
+  "tiempos": null,
+  "logistica": null,
+  "hospitalidad_resumen": null,
+  "peticiones_especiales": [],
+  "dudas_y_pendientes": [
+    "Intentar no usar tarimas (nota de producción)"
+  ],
+  "archivos_fuente": [
+    "(ficha de prueba desde la hoja TECNICA)"
+  ]
+}

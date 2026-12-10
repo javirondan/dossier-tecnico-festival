@@ -1,0 +1,31 @@
+[project]
+name = "dossier-tecnico-festival"
+version = "0.1.0"
+description = "Lee riders de bandas y genera el dossier técnico del festival"
+requires-python = ">=3.10"
+dependencies = [
+  "anthropic>=0.75",
+  "pydantic>=2.7",
+  "pyyaml",
+  "openpyxl",
+  "pdfplumber",
+  "python-docx",
+  "jinja2",
+  "pillow",
+]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[project.scripts]
+dossier = "dossier.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["dossier*"]
+
+[tool.setuptools.package-data]
+dossier = ["plantillas/*.j2"]

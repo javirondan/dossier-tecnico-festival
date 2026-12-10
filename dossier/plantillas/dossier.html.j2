@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Dossier técnico · {{ ev.festival }} {{ ev.edicion }}</title>
+<style>
+  :root { --p: {{ t.color_primario }}; --s: {{ t.color_secundario }}; --f: {{ t.color_fondo }};
+          --tx: {{ t.color_texto }}; --sp: {{ sobre_p }}; --ss: {{ sobre_s }}; }
+  * { box-sizing: border-box; }
+  body { font-family: {{ t.tipografia }}; color: var(--tx); background: var(--f); margin: 0; font-size: 11pt; }
+  .portada { min-height: 100vh; background: var(--p); color: var(--sp); display: flex; flex-direction: column;
+             justify-content: center; align-items: center; text-align: center; padding: 3rem; page-break-after: always; }
+  .portada img { max-width: 60%; max-height: 40vh; margin-bottom: 2rem; }
+  .portada h1 { font-size: 3rem; margin: 0; letter-spacing: .05em; }
+  .portada .sub { font-size: 1.3rem; margin-top: 1rem; border-top: 4px solid var(--s); padding-top: 1rem; }
+  main { padding: 2rem 3rem; max-width: 1100px; margin: auto; }
+  h2 { background: var(--p); color: var(--sp); padding: .5rem 1rem; margin-top: 2.5rem; }
+  h3 { border-left: 8px solid var(--s); padding-left: .6rem; margin-top: 1.5rem; }
+  table { border-collapse: collapse; width: 100%; margin: .5rem 0 1rem; }
+  th { background: var(--s); color: var(--ss); text-align: left; }
+  th, td { border: 1px solid #ccc; padding: .3rem .5rem; vertical-align: top; white-space: pre-line; }
+  .aviso { color: #b00000; font-weight: bold; }
+  .ficha { page-break-before: always; }
+  .nota { font-size: .85em; color: #666; }
+  .chip { display: inline-block; padding: 0 .4rem; border-radius: 4px; font-size: .8em; background: #eee; }
+  .chip.FESTIVAL { background: var(--s); color: var(--ss); }
+  .chip.CONFLICTO { background: #c00000; color: #fff; } .chip.RIESGO { background: #c55a11; color: #fff; }
+  .chip.PENDIENTE { background: #f1c232; } .chip.AHORRO { background: #38761d; color: #fff; }
+  .chip.MEJORA { background: #1f4e79; color: #fff; }
+  @media print { main { padding: 0 1cm; } h2 { page-break-after: avoid; } }
+</style>
+</head>
+<body>
+<section class="portada">
+  {% if logo %}<img src="{{ logo }}" alt="logo">{% endif %}
+  <h1>{{ ev.festival }} {{ ev.edicion }}</h1>
+  <div class="sub">DOSSIER TÉCNICO{% if ev.recinto %} · {{ ev.recinto }}{% endif %}{% if ev.ciudad %} · {{ ev.ciudad }}{% endif %}</div>
+  {% if ev.coordinador %}<div class="sub">Coordinación técnica: {{ ev.coordinador }}</div>{% endif %}
+  <div class="nota" style="color:inherit;margin-top:2rem">Generado el {{ hoy }}</div>
+</section>
+<main>
+<h2>Sugerencias de mejora y avisos</h2>
+{% if not sugerencias %}<p>Sin sugerencias.</p>{% endif %}
+<table>{% for sg in sugerencias %}<tr><td style="width:12%"><span class="chip {{ sg.tipo }}">{{ sg.tipo }}</span></td>
+<td style="width:14%">{{ sg.ambito }}</td><td>{{ sg.texto }}</td></tr>{% endfor %}</table>
+
+<h2>Horarios</h2>
+{% for dia, shows in horarios %}
+<h3>{{ dia }}</h3>
+<table><tr><th>Artista</th><th>Escenario</th><th>Llegada</th><th>Prueba</th><th>Show</th><th>Notas</th></tr>
+{% for s in shows %}<tr><td>{{ s.artista }}</td><td>{{ s.escenario }}</td><td>{{ s.llegada or '' }}</td>
+<td>{{ s.prueba }}</td><td>{{ s.show }}</td><td>{{ s.notas or '' }}</td></tr>{% endfor %}
+</table>
+{% endfor %}
+{% for a in avisos_horario %}<p class="aviso">⚠ {{ a }}</p>{% endfor %}
+
+<h2>Consolas, mangueras y técnicos por día</h2>
+{% for dia, c in convivencia %}
+<h3>{{ dia }}</h3>
+<table><tr><th>Artista</th><th>Escenario</th>{% for col in columnas_conv %}<th>{{ col }}</th>{% endfor %}</tr>
+{% for f in c.filas %}<tr><td>{{ f.artista }}</td><td>{{ f.escenario }}</td>{% for v in f.valores %}<td class="{{ 'aviso' if v == 'PROPIA' else '' }}">{{ v }}</td>{% endfor %}</tr>{% endfor %}
+</table>
+{% for a in c.avisos %}<p class="aviso">⚠ {{ a }}</p>{% endfor %}
+{% endfor %}
+
+<h2>Tarimas: sets, alturas y estiba</h2>
+<p class="nota">Tarima estándar {{ modulo }} m. Cada set es una plataforma a una altura (batería, teclados, coros...).</p>
+{% for p in planes %}
+<h3>{{ p.dia.strftime('%d/%m') }} · {{ p.escenario }}</h3>
+<table><tr><th>Artista</th><th>Set</th><th>Uso</th><th>Medidas (m)</th><th>Altura</th><th>Tarimas</th><th>Ruedas</th></tr>
+{% for a in p.orden %}{% set sets = p.sets.get(a, []) %}
+{% if not sets %}<tr><td>{{ a }}</td><td colspan="6" class="nota">sin tarimas del festival</td></tr>{% endif %}
+{% for c in sets %}<tr><td>{{ a }}</td><td>SET {{ c.set_n }}</td><td>{{ c.tarima.uso|upper }}</td>
+<td>{{ '%g'|format(c.tarima.ancho_m) }} x {{ '%g'|format(c.tarima.fondo_m) }}{% if c.tarima.cantidad > 1 %} (x{{ c.tarima.cantidad }}){% endif %}</td>
+<td class="{{ 'aviso' if not c.tarima.alto_cm else '' }}">{{ c.altura }}</td><td>{{ c.modulos }}</td><td>{{ 'SÍ' if c.tarima.con_ruedas else '' }}</td></tr>{% endfor %}
+{% endfor %}
+<tr><th colspan="5">Máximo en un cambio (en escena + siguiente)</th><th colspan="2">{{ p.maximo_simultaneo }}</th></tr>
+<tr><td colspan="5">Si se premonta todo sobre ruedas</td><td colspan="2">{{ p.total_si_todo_premontado }}</td></tr></table>
+{% if p.por_altura %}<p><b>Patas por altura en el peor cambio:</b> {% for alt, n in p.por_altura.items() %}{{ n }} tarimas a {{ alt }}{% if not loop.last %} · {% endif %}{% endfor %}</p>{% endif %}
+<p><b>Estiba</b> (en laterales, lo que toca antes queda más accesible):</p>
+{% for e in p.estiba %}<div>{{ e }}</div>{% endfor %}
+{% for a in p.avisos %}<p class="aviso">⚠ {{ a }}</p>{% endfor %}
+{% endfor %}
+
+<h2>SFX y pirotecnia</h2>
+{% if not sfx %}<p>Ninguna banda pide SFX ni pirotecnia.</p>{% endif %}
+{% for dia, c in sfx %}
+<h3>{{ dia }}</h3>
+<table><tr><th>Artista</th><th>Tipo</th><th>Efecto</th><th>Cant.</th><th>Quién</th><th>Posición</th><th>Control / opera</th><th>Documentación</th></tr>
+{% for f in c.filas %}{% set e = f.efecto %}<tr><td>{{ f.artista }}</td><td>{{ e.tipo }}</td><td>{{ e.descripcion }}</td><td>{{ e.cantidad }}</td>
+<td>{{ e.proveedor }}</td><td>{{ e.posicion or '' }}</td><td>{{ e.control or '' }} {{ e.operador or '' }}</td><td>{{ e.documentacion|join(', ') }}</td></tr>{% endfor %}
+</table>
+{% for a in c.avisos %}<p class="aviso">⚠ {{ a }}</p>{% endfor %}
+{% endfor %}
+
+<h2>Necesidades eléctricas</h2>
+<p class="nota">Festival (empresas técnicas) y bandas. kVA = potencia instalada orientativa de las tomas, no consumo; lo valida el instalador eléctrico.</p>
+{% for dia, lineas, r in corrientes %}
+<h3>{{ dia }}</h3>
+<table><tr><th>Posición</th><th>Toma</th><th>Cant.</th><th>Uso</th><th>Quién</th><th>kVA</th></tr>
+{% for l in lineas %}<tr><td>{{ l.ubicacion }}</td><td>{{ l.tipo }}</td><td>{{ l.cantidad }}</td><td>{{ l.uso }}</td><td>{{ l.quien }}</td><td>{{ l.kva or '' }}</td></tr>{% endfor %}
+<tr><th colspan="5">{% for t, n in r.por_tipo.items() %}{{ n }} x {{ t }}{% if not loop.last %} · {% endif %}{% endfor %}</th><th>{{ r.kva_instalado }}</th></tr>
+</table>
+{% if r.sin_dato %}<p class="aviso">Sin amperaje claro: {{ r.sin_dato|join('; ') }}</p>{% endif %}
+{% endfor %}
+
+<h2>Vehículos y aparcamiento</h2>
+<table><tr><th>Día</th><th>Artista / empresa</th><th>Categoría</th><th>Tipo</th><th>Matrícula</th><th>Remolque</th><th>Llegada</th><th>Zona</th><th>Acreditado</th></tr>
+{% for v in vehiculos.vehiculos %}{% set d = v.dia or vehiculos.show_dia.get(v.artista) %}<tr><td>{{ d.strftime('%d/%m') if d else '' }}</td><td>{{ v.artista }}</td><td>{{ v.categoria }}</td><td>{{ v.tipo }}</td>
+<td class="{{ '' if v.matricula else 'aviso' }}">{{ v.matricula or 'FALTA' }}</td><td>{{ v.remolque_matricula or '' }}</td>
+<td>{{ v.llegada.strftime('%H:%M') if v.llegada else '' }}</td><td class="{{ '' if v.zona else 'aviso' }}">{{ v.zona or 'SIN ASIGNAR' }}</td><td>{{ 'SÍ' if v.acreditado else 'NO' }}</td></tr>{% endfor %}
+{% for p in vehiculos.pendientes %}<tr><td>{{ p.dia.strftime('%d/%m') if p.dia else '' }}</td><td>{{ p.artista }}</td><td>ARTISTA</td><td>{{ p.tipo }}</td><td class="aviso" colspan="5">Por registrar: {{ p.pedidos - p.registrados }} (según rider)</td></tr>{% endfor %}
+</table>
+{% for a in vehiculos.avisos %}<p class="aviso">⚠ {{ a }}</p>{% endfor %}
+
+<h2>Cargas y gastos</h2>
+<table><tr><th>Día</th><th>Concepto</th><th>Personas</th><th>Horas totales</th><th>Coste previsto</th><th>Coste real</th></tr>
+{% for r in cargas %}<tr><td>{{ r.carga.dia.strftime('%d/%m') }}</td><td>{{ r.carga.concepto }}</td><td>{{ r.carga.personas }}</td>
+<td>{{ '%.1f'|format(r.total_horas) }}</td><td>{{ '%.2f €'|format(r.coste) }}</td>
+<td>{{ '%.2f €'|format(r.coste_real) if r.coste_real is not none else '' }}</td></tr>{% endfor %}
+</table>
+<table><tr><th>Día</th>{% for c in categorias %}<th>{{ c }}</th>{% endfor %}<th>Total</th></tr>
+{% for dia, cats in gastos.items() %}<tr><td>{{ dia }}</td>{% for c in categorias %}<td>{{ '%.2f'|format(cats.get(c, 0)) }}</td>{% endfor %}
+<td><b>{{ '%.2f €'|format(cats.values()|sum) }}</b></td></tr>{% endfor %}
+</table>
+
+{% for f in fichas %}
+<section class="ficha">
+<h2>{{ f.artista }}</h2>
+{% if f.show %}<p><b>{{ f.show.dia.strftime('%d/%m') }} · {{ f.show.escenario }}</b> · prueba {{ f.show_prueba }} · show {{ f.show_show }}</p>{% endif %}
+<p class="nota">Fuentes: {{ f.ficha.archivos_fuente|join(', ') }}</p>
+{% set x = f.ficha %}
+{% if x.formacion %}<h3>Formación</h3><p>{{ x.formacion|join(' · ') }}</p>{% endif %}
+{% if x.contactos %}<h3>Contactos</h3><table><tr><th>Rol</th><th>Nombre</th><th>Teléfono</th><th>Email</th></tr>
+{% for c in x.contactos %}<tr><td>{{ c.rol }}</td><td>{{ c.nombre or '' }}</td><td>{{ c.telefono or '' }}</td><td>{{ c.email or '' }}</td></tr>{% endfor %}</table>{% endif %}
+<h3>Técnica</h3>
+<table>{% for k, v in f.tecnica %}{% if v %}<tr><th style="width:25%">{{ k }}</th><td>{{ v }}</td></tr>{% endif %}{% endfor %}</table>
+{% if f.necesidades %}<h3>Pide al festival</h3><table><tr><th>Categoría</th><th>Pide</th><th>Dotación</th><th>Estado</th></tr>
+{% for n in f.necesidades %}<tr><td>{{ n.categoria }}</td><td>{{ n.pide }}</td><td>{{ n.dotacion }}</td>
+<td class="{{ 'aviso' if n.estado == 'POSIBLE EXTRA' else '' }}">{{ n.estado }}</td></tr>{% endfor %}</table>{% endif %}
+{% if x.peticiones_especiales %}<h3>Peticiones especiales</h3><ul>{% for p in x.peticiones_especiales %}
+<li>{% if p.critica %}<b>❗</b> {% endif %}{{ p.descripcion }} <span class="chip">{{ p.categoria }}</span></li>{% endfor %}</ul>{% endif %}
+{% if x.dudas_y_pendientes %}<h3>Pendiente de confirmar</h3><ul>{% for d in x.dudas_y_pendientes %}<li class="aviso">{{ d }}</li>{% endfor %}</ul>{% endif %}
+{% if x.sonido.input_list %}<h3>Input list</h3><table><tr><th>CH</th><th>Fuente</th><th>Micro / DI</th><th>Pie</th><th>Notas</th></tr>
+{% for c in x.sonido.input_list %}<tr><td>{{ c.numero }}</td><td>{{ c.fuente }}</td><td>{{ c.micro_di or '' }}</td><td>{{ c.pie or '' }}</td><td>{{ c.notas or '' }}</td></tr>{% endfor %}</table>{% endif %}
+{% if x.hospitalidad_resumen %}<h3>Hospitalidad</h3><p>{{ x.hospitalidad_resumen }}</p>{% endif %}
+</section>
+{% endfor %}
+</main>
+</body>
+</html>

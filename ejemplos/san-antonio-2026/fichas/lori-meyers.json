@@ -1,0 +1,100 @@
+{
+  "artista": "LORI MEYERS",
+  "version_rider": null,
+  "formacion": [],
+  "num_personas_gira": null,
+  "contactos": [],
+  "tecnicos_propios": {
+    "sonido_foh": true,
+    "monitores": true,
+    "luces": true,
+    "video": true,
+    "realizacion": null,
+    "backline": null,
+    "radiofrecuencia": null,
+    "stage_manager": null,
+    "notas": null
+  },
+  "escenario_minimo": null,
+  "tarimas": [
+    {
+      "uso": "Escenografía",
+      "ancho_m": 6.0,
+      "fondo_m": 4.0,
+      "alto_cm": null,
+      "cantidad": 1,
+      "con_ruedas": false,
+      "proveedor": "ARTISTA",
+      "notas": null
+    }
+  ],
+  "sonido": {
+    "mesa_foh": {
+      "descripcion": "Consola propia FOH",
+      "cantidad": 1,
+      "proveedor": "ARTISTA",
+      "notas": null
+    },
+    "mesa_monitores": {
+      "descripcion": "Consola propia MON",
+      "cantidad": 1,
+      "proveedor": "ARTISTA",
+      "notas": null
+    },
+    "sistema_pa": null,
+    "input_list": [],
+    "monitores": [],
+    "inalambricos": [],
+    "mangueras_y_cableado": [
+      "2 x CAT6 FOH-MON"
+    ],
+    "infra_escenario": null,
+    "otros": []
+  },
+  "iluminacion": {
+    "trae_show_propio": true,
+    "mesa": {
+      "descripcion": "Consola propia luces",
+      "cantidad": 1,
+      "proveedor": "ARTISTA",
+      "notas": null
+    },
+    "equipos": [],
+    "floor_pack": [],
+    "rigging_puntos": [],
+    "humo": [],
+    "seguimiento": null,
+    "notas": null
+  },
+  "video": {
+    "pantallas": [],
+    "senal": [],
+    "contenido": null,
+    "realizacion_camaras": [],
+    "notas": null
+  },
+  "backline": [],
+  "sfx": [],
+  "corriente": [
+    {
+      "uso": "Luces",
+      "tipo": "63A",
+      "cantidad": 1,
+      "ubicacion": "SR"
+    },
+    {
+      "uso": "Monitores",
+      "tipo": "32A",
+      "cantidad": 1,
+      "ubicacion": "SL"
+    }
+  ],
+  "tiempos": null,
+  "logistica": null,
+  "hospitalidad_resumen": null,
+  "peticiones_especiales": [],
+  "dudas_y_pendientes": [],
+  "archivos_fuente": [
+    "(ficha de prueba desde la hoja TECNICA y CORRIENTES)"
+  ]
+}

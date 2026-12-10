@@ -1,0 +1,58 @@
+import datetime as dt
+from pathlib import Path
+
+from dossier import calculos
+from dossier.cli import cargar_fichas
+from dossier.dotacion import corrientes_desde_dotacion, parsear_dotacion
+from dossier.evento import cargar_evento
+from dossier.modelos import Tarima
+
+EJEMPLO = Path(__file__).parent.parent / "ejemplos" / "san-antonio-2026" / "evento.yaml"
+
+
+def test_modulos_tarima():
+    assert calculos.modulos_tarima(Tarima(uso="bat", ancho_m=2, fondo_m=2, alto_cm=40)) == 2
+    assert calculos.modulos_tarima(Tarima(uso="g", ancho_m=3, fondo_m=2, alto_cm=40)) == 3
+    assert calculos.modulos_tarima(Tarima(uso="x", ancho_m=2.44, fondo_m=2.44)) == 6  # riser 8'x8'
+    assert calculos.texto_tarima(Tarima(uso="b", ancho_m=3, fondo_m=2, alto_cm=40)) == "3x2x40"
+
+
+def test_cargas_como_la_hoja_de_javi():
+    ev = cargar_evento(EJEMPLO)
+    r = {x.carga.concepto: x for x in calculos.resumir_cargas(ev)}
+    assert r["G5"].coste == 162          # 3 personas x 4 h x 13,5 €
+    assert r["PASTORA SOLER"].coste == 864
+
+
+def test_tarimas_y_alturas():
+    ev = cargar_evento(EJEMPLO)
+    planes = {p.dia: p for p in calculos.plan_tarimas(ev, cargar_fichas(EJEMPLO))}
+    g5 = planes[dt.date(2026, 2, 20)]
+    assert g5.por_banda["G5"] == 6
+    assert g5.por_altura == {"20 cm": 2, "40 cm": 4}
+
+
+def test_madrugada_cuenta_en_la_noche():
+    assert calculos.minutos(dt.time(0, 20)) > calculos.minutos(dt.time(22, 0))
+
+
+def test_dotacion_y_tomas():
+    items = parsear_dotacion("ILUMINACION\n• 8ud Martin Era800\nNECESIDADES TECNICAS\n• 4ud TOMAS TRIFASICA DE 63A")
+    assert items[0].cantidad == 8 and items[0].categoria == "ILUMINACION"
+    tomas = corrientes_desde_dotacion(items, "TJL")
+    assert tomas[0].cantidad == 4 and "63A" in tomas[0].tipo
+
+
+def test_kva():
+    assert calculos.kva_toma("63A TRIFÁSICA") == 43.6
+    assert calculos.kva_toma("POWERLOCK 400A") == 277.1
+
+
+def test_generar(tmp_path):
+    from dossier.salidas.excel import generar_excel
+    from dossier.salidas.html import generar_html
+
+    ev, fichas = cargar_evento(EJEMPLO), cargar_fichas(EJEMPLO)
+    assert generar_excel(ev, fichas, tmp_path / "d.xlsx").exists()
+    html = generar_html(ev, fichas, tmp_path / "d.html", base=EJEMPLO.parent).read_text()
+    assert "Tarimas: sets" in html and "Vehículos" in html and "SFX" in html

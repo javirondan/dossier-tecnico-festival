@@ -1,0 +1,338 @@
+{
+  "artista": "G5",
+  "version_rider": "Sound rider 2026 V9.7 (anula anteriores al 25/07/2025); luces gira 2025 V1",
+  "formacion": [
+    "Jimmy (batería)",
+    "Teto (percusión)",
+    "Juanra (bajo)",
+    "Canijo",
+    "Kiko",
+    "Ratón",
+    "Jairo",
+    "Tomasito"
+  ],
+  "num_personas_gira": null,
+  "contactos": [
+    {
+      "rol": "Manager",
+      "nombre": null,
+      "telefono": null,
+      "email": null
+    },
+    {
+      "rol": "Tour manager",
+      "nombre": null,
+      "telefono": null,
+      "email": null
+    },
+    {
+      "rol": "Stage manager",
+      "nombre": null,
+      "telefono": null,
+      "email": null
+    },
+    {
+      "rol": "Técnico FOH",
+      "nombre": null,
+      "telefono": null,
+      "email": null
+    },
+    {
+      "rol": "Técnico monitores",
+      "nombre": null,
+      "telefono": null,
+      "email": null
+    },
+    {
+      "rol": "Técnico iluminación",
+      "nombre": null,
+      "telefono": null,
+      "email": null
+    }
+  ],
+  "tecnicos_propios": {
+    "sonido_foh": true,
+    "monitores": true,
+    "luces": true,
+    "video": false,
+    "realizacion": null,
+    "backline": null,
+    "radiofrecuencia": false,
+    "stage_manager": true,
+    "notas": "Piden al promotor: 1 asistente de monitores, 2 técnicos de escenario, 1 asistente FOH, 1 técnico RF, 1 asistente de luces y 1 técnico de video"
+  },
+  "escenario_minimo": null,
+  "tarimas": [
+    {
+      "uso": "Percusión",
+      "ancho_m": 2.0,
+      "fondo_m": 2.0,
+      "alto_cm": 40.0,
+      "cantidad": 1,
+      "con_ruedas": true,
+      "proveedor": "FESTIVAL",
+      "notas": null
+    },
+    {
+      "uso": "Batería",
+      "ancho_m": 2.0,
+      "fondo_m": 2.0,
+      "alto_cm": 40.0,
+      "cantidad": 1,
+      "con_ruedas": true,
+      "proveedor": "FESTIVAL",
+      "notas": null
+    },
+    {
+      "uso": "Bajo",
+      "ancho_m": 2.0,
+      "fondo_m": 2.0,
+      "alto_cm": 20.0,
+      "cantidad": 1,
+      "con_ruedas": true,
+      "proveedor": "FESTIVAL",
+      "notas": null
+    }
+  ],
+  "sonido": {
+    "mesa_foh": {
+      "descripcion": "Yamaha CL5 + 2 x Rio D2 3224",
+      "cantidad": 1,
+      "proveedor": "FESTIVAL",
+      "notas": null
+    },
+    "mesa_monitores": {
+      "descripcion": "Yamaha CL5 + 2 x Rio D2 3224 (no QL)",
+      "cantidad": 1,
+      "proveedor": "FESTIVAL",
+      "notas": "Espacio 4x2 m en SL"
+    },
+    "sistema_pa": "Line array 105-115 dB en FOH (d&b, L-Acoustics, Meyer, Adamson); subs en stack L/R, no en línea; piden predicción acústica",
+    "input_list": [],
+    "monitores": [
+      {
+        "tipo": "Monitor 12\" tipo X12",
+        "cantidad": 5,
+        "mezclas": null,
+        "notas": null
+      },
+      {
+        "tipo": "Monitor 15\" tipo X15",
+        "cantidad": 3,
+        "mezclas": null,
+        "notas": null
+      },
+      {
+        "tipo": "Sub batería tipo SB18",
+        "cantidad": 1,
+        "mezclas": null,
+        "notas": null
+      },
+      {
+        "tipo": "Headphone amp batería",
+        "cantidad": 1,
+        "mezclas": null,
+        "notas": null
+      },
+      {
+        "tipo": "Sidefill 3 x Kara II + SB18 por lado",
+        "cantidad": 2,
+        "mezclas": null,
+        "notas": null
+      }
+    ],
+    "inalambricos": [
+      {
+        "tipo": "IEM",
+        "cantidad": 11,
+        "modelo": "Shure PSM1000 / Sennheiser G4",
+        "rango_frecuencias": null,
+        "proveedor": "FESTIVAL"
+      },
+      {
+        "tipo": "PETACA",
+        "cantidad": 1,
+        "modelo": "Shure UR/Axient o Sennheiser 2000/5000 (banjo, minijack)",
+        "rango_frecuencias": null,
+        "proveedor": "FESTIVAL"
+      }
+    ],
+    "mangueras_y_cableado": [
+      "Red Dante escenario-FOH (switch Dante en control de PA)"
+    ],
+    "infra_escenario": null,
+    "otros": [
+      {
+        "descripcion": "Intercom 3 puestos inalámbricos + base con avisador",
+        "cantidad": 1,
+        "proveedor": "FESTIVAL",
+        "notas": null
+      },
+      {
+        "descripcion": "Shout + micro con switch FOH-MON",
+        "cantidad": 2,
+        "proveedor": "FESTIVAL",
+        "notas": null
+      },
+      {
+        "descripcion": "DI en control de luces para audio de videos",
+        "cantidad": 2,
+        "proveedor": "FESTIVAL",
+        "notas": null
+      },
+      {
+        "descripcion": "Router wifi",
+        "cantidad": 1,
+        "proveedor": "FESTIVAL",
+        "notas": null
+      }
+    ]
+  },
+  "iluminacion": {
+    "trae_show_propio": false,
+    "mesa": {
+      "descripcion": "GrandMA2 Full Size (única opción)",
+      "cantidad": 1,
+      "proveedor": "FESTIVAL",
+      "notas": null
+    },
+    "equipos": [
+      {
+        "descripcion": "Robe Pointe (modo 24 ch)",
+        "cantidad": 24,
+        "proveedor": "FESTIVAL",
+        "notas": null
+      },
+      {
+        "descripcion": "Clay Paky Aleda K20 wash",
+        "cantidad": 28,
+        "proveedor": "FESTIVAL",
+        "notas": null
+      },
+      {
+        "descripcion": "Elation Chorus Line 16",
+        "cantidad": 21,
+        "proveedor": "FESTIVAL",
+        "notas": null
+      },
+      {
+        "descripcion": "Blinder 8 lámparas",
+        "cantidad": 10,
+        "proveedor": "FESTIVAL",
+        "notas": null
+      }
+    ],
+    "floor_pack": [],
+    "rigging_puntos": [],
+    "humo": [
+      {
+        "descripcion": "Hazer (no máquinas de humo)",
+        "cantidad": 4,
+        "proveedor": "FESTIVAL",
+        "notas": null
+      },
+      {
+        "descripcion": "Turbinas",
+        "cantidad": 4,
+        "proveedor": "FESTIVAL",
+        "notas": null
+      }
+    ],
+    "seguimiento": null,
+    "notas": "Mesa a 120 cm de alto, centrada. Piden 1h30 de programación antes del line check y el plano/patch 1 semana antes"
+  },
+  "video": {
+    "pantallas": [
+      {
+        "descripcion": "Pantalla LED 8x5 m",
+        "cantidad": 1,
+        "proveedor": "FESTIVAL",
+        "notas": null
+      },
+      {
+        "descripcion": "Media server Resolume Arena 7 + escalador",
+        "cantidad": 1,
+        "proveedor": "FESTIVAL",
+        "notas": null
+      }
+    ],
+    "senal": [
+      "Switch y RJ45 a MA2 (rango 2.x.x.x)"
+    ],
+    "contenido": "Contenidos propios desde Resolume",
+    "realizacion_camaras": [],
+    "notas": null
+  },
+  "backline": [
+    {
+      "descripcion": "Silla sin reposabrazos",
+      "cantidad": 1,
+      "proveedor": "FESTIVAL",
+      "notas": null
+    },
+    {
+      "descripcion": "Mesita negra (máquina de escribir)",
+      "cantidad": 1,
+      "proveedor": "FESTIVAL",
+      "notas": null
+    },
+    {
+      "descripcion": "Compresor pequeño para inflar colchonetas",
+      "cantidad": 1,
+      "proveedor": "FESTIVAL",
+      "notas": null
+    }
+  ],
+  "sfx": [
+    {
+      "tipo": "CONFETI",
+      "descripcion": "Cañones de confeti",
+      "cantidad": 6,
+      "proveedor": "FESTIVAL",
+      "posicion": null,
+      "control": "DMX desde la consola de luces",
+      "operador": null,
+      "documentacion": [],
+      "distancia_seguridad": null,
+      "notas": null
+    }
+  ],
+  "corriente": [],
+  "tiempos": "2 h montaje backline + 2 h pruebas con músicos; microfonía y sistemas montados a su llegada",
+  "logistica": "3 furgonetas grandes; 3 cargadores mínimo en exclusiva en carga, montaje, desmontaje",
+  "hospitalidad_resumen": "Camerino de cambio rápido en ala + 3 camerinos (artista, músicos, crew) para 20 personas; catering y cena caliente",
+  "peticiones_especiales": [
+    {
+      "descripcion": "Mesa de luces sobre superficie a 120 cm",
+      "categoria": "LUCES",
+      "critica": true
+    },
+    {
+      "descripcion": "Técnico de RF del promotor y sistemas coordinados antes de llegar el backline",
+      "categoria": "SONIDO",
+      "critica": true
+    },
+    {
+      "descripcion": "Tela negra para aforar tarimas y cases + telón negro ignífugo",
+      "categoria": "ESCENARIO",
+      "critica": false
+    }
+  ],
+  "dudas_y_pendientes": [
+    "El rider de luces es de 2025: confirmar que sigue vigente para 2026",
+    "No indican corriente propia: confirmar si backline/video necesitan tomas aparte"
+  ],
+  "archivos_fuente": [
+    "G-5 2026 SOUND RIDER V.9.7-1.pdf",
+    "RIDER ILUMINACION G5.pdf",
+    "Hospitalidad G-5.pdf"
+  ],
+  "vehiculos": [
+    {
+      "tipo": "FURGONETA",
+      "cantidad": 3,
+      "descripcion": "furgonetas grandes de carga y pasajeros",
+      "necesita_corriente": false
+    }
+  ]
+}

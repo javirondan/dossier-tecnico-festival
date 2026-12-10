@@ -1,0 +1,331 @@
+# EJEMPLO DE CALIBRACIÓN: San Antonio (Carnaval de Cádiz) 2026, días 19-21 de febrero.
+# Datos sacados de "HORARIOS San Antonio 2026.xlsx" y del rider de equipamiento del proveedor.
+# Las fichas de /fichas están hechas a mano a partir de los riders reales para probar la app
+# sin gastar API; en uso normal las crea "python -m dossier extraer-evento evento.yaml".
+festival: SAN ANTONIO · CÁDIZ SONORA
+edicion: 2026
+ciudad: Cádiz
+recinto: Plaza de San Antonio
+coordinador: Coordinación técnica
+tema:
+  color_primario: "#6b1f7a"
+  color_secundario: "#f2b705"
+  color_fondo: "#ffffff"
+  color_texto: "#1d1d1b"
+  tipografia: "Helvetica, Arial, sans-serif"
+tarima_modulo: [2.0, 1.0]
+tarimas_disponibles: 10
+tarifa_carga_hora: 13.5
+shows:
+  - {artista: PASTORA SOLER, dia: 2026-02-19, llegada: "07:30", prueba_inicio: "17:45", prueba_fin: "19:30", show_inicio: "22:00", show_fin: "00:20"}
+  - {artista: G5, dia: 2026-02-20, prueba_inicio: "16:30", prueba_fin: "20:30", show_inicio: "22:00", show_fin: "23:45", carpeta_riders: "Riders/07 G5"}
+  - {artista: VERA FAUNA, dia: 2026-02-21, prueba_inicio: "19:30", prueba_fin: "20:30", show_inicio: "21:00", show_fin: "22:00", notas: Provisional}
+  - {artista: LORI MEYERS, dia: 2026-02-21, prueba_inicio: "15:00", prueba_fin: "19:00", show_inicio: "22:30", show_fin: "00:00", notas: Provisional}
+zonas_aparcamiento:
+  - {nombre: TRASERA ESCENARIO, plazas: 4, admite: [FURGONETA, CAMION, TRAILER]}
+  - {nombre: CALLE ANCHA, plazas: 6}
+vehiculos:
+  - {artista: G5, tipo: FURGONETA, matricula: 1234 ABC, llegada: "16:00", zona: TRASERA ESCENARIO, acreditado: true}
+  - {artista: G5, tipo: FURGONETA, matricula: 5678 DEF, llegada: "16:00", zona: TRASERA ESCENARIO}
+  - {artista: TJL, tipo: TRAILER, dia: 2026-02-20, matricula: 9012 GHJ, zona: TRASERA ESCENARIO, acreditado: true, notas: "Proveedor técnico (ejemplo)"}
+cargas:
+  - dia: 2026-02-19
+    concepto: PASTORA SOLER
+    personas: 8
+    tramos: [{entrada: "08:00", salida: "13:00"}, {entrada: "00:30", salida: "03:30"}]
+  - dia: 2026-02-20
+    concepto: G5
+    personas: 3
+    tramos: [{entrada: "16:30", salida: "18:30"}, {entrada: "00:00", salida: "02:00"}]
+  - dia: 2026-02-21
+    concepto: LORI MEYERS
+    personas: 8
+    tramos: [{entrada: "11:00", salida: "15:00"}, {entrada: "00:00", salida: "03:00"}]
+    personas_real: 8
+    tramos_real: [{entrada: "11:00", salida: "15:30"}, {entrada: "00:00", salida: "03:00"}]
+gastos:
+  - {dia: 2026-02-19, proveedor: TJL, concepto: Riggers para puntos trusses, categoria: EXTRAS, importe: 800, artista: PASTORA SOLER}
+  - {dia: 2026-02-20, proveedor: TJL, concepto: 6 Era 800 en frontal, categoria: EXTRAS, importe: 800, artista: G5}
+  - {dia: 2026-02-21, proveedor: TJL, concepto: Cambio de logística, categoria: EXTRAS, importe: 1350, artista: LORI MEYERS}
+  - {dia: 2026-02-21, proveedor: TJL, concepto: Extra de luces, categoria: EXTRAS, importe: 1200, artista: LORI MEYERS}
+  - {dia: 2026-02-21, proveedor: TJL, concepto: Extra pantalla, categoria: EXTRAS, importe: 1500, artista: LORI MEYERS}
+corrientes_festival:
+  - {proveedor: TJL, uso: SONIDO, tipo: 63A TRIFÁSICA, cantidad: 2, ubicacion: SL}
+  - {proveedor: TJL, uso: VIDEO, tipo: 32A TRIFÁSICA, cantidad: 2, ubicacion: TRASERA}
+  - {proveedor: TJL, uso: LUCES, tipo: POWERLOCK 400A, cantidad: 1, ubicacion: SR}
+  - {proveedor: TJL, uso: MOTORES, tipo: 32A TRIFÁSICA, cantidad: 1, ubicacion: SR}
+  - {proveedor: TJL, uso: VIDEO, tipo: 63A TRIFÁSICA, cantidad: 2, ubicacion: SR}
+  - {proveedor: TJL, uso: LUCES FOH, tipo: 32A TRIFÁSICA, cantidad: 1, ubicacion: FOH}
+  - {proveedor: TJL, uso: FOH, tipo: 16A SCHUKO, cantidad: 1, ubicacion: FOH}
+dotacion:
+- categoria: SISTEMA DE P.A. (F.O.H.)
+  descripcion: Cajas acusticas d&b audiotechnicks Serie GSL
+  cantidad: 16
+- categoria: SISTEMA DE P.A. (F.O.H.)
+  descripcion: Cajas acusticas d&b audiotechnicks Serie T10 outfill pregon
+  cantidad: 10
+- categoria: SISTEMA DE P.A. (F.O.H.)
+  descripcion: Subs SL Gsub
+  cantidad: 6
+- categoria: SISTEMA DE P.A. (F.O.H.)
+  descripcion: 'RACKS COMPUESTOS POR: 6ud D80 +DS10 LK25'
+  cantidad: 2
+- categoria: SISTEMA DE P.A. (F.O.H.)
+  descripcion: 'RACKS COMPUESTOS POR: 3ud D80 +DS10 LK25'
+  cantidad: 1
+- categoria: SISTEMA DE P.A. (F.O.H.)
+  descripcion: Ordenador para gestion de Sofware de audio
+  cantidad: 1
+- categoria: SISTEMA DE P.A. (F.O.H.)
+  descripcion: Micro de calibracion para sistema de auido
+  cantidad: 1
+- categoria: SISTEMA DE P.A. (F.O.H.)
+  descripcion: Sofware de ajuste, medicion y precision para ajuste del sistema de
+    audio y recinto del evento
+  cantidad: 1
+- categoria: SISTEMA DE P.A. (F.O.H.)
+  descripcion: Motores VERLINDE+ con Cableado
+  cantidad: 4
+- categoria: SISTEMA DE P.A. (F.O.H.)
+  descripcion: Control de motores de 4 motores Verlinde
+  cantidad: 1
+- categoria: SISTEMA DE P.A. (F.O.H.)
+  descripcion: El sistema de Rigging estara con las homologaciones correspondientes
+    y adecuado al peso a soportar
+  cantidad: 1
+- categoria: SISTEMA FRONT-FILLS
+  descripcion: cajas acusticas d&b Q7
+  cantidad: 4
+- categoria: CONTROL FOH
+  descripcion: YAMAHA CL5
+  cantidad: 1
+- categoria: CONTROL FOH
+  descripcion: RIO D2 32/24 con switches para funcionamiento en redundante
+  cantidad: 2
+- categoria: CONTROL FOH
+  descripcion: INTERCOM 4 puestos inalambrico iluminacion
+  cantidad: 1
+- categoria: CONTROL FOH
+  descripcion: INTERCOM 2 puestos PA Monitores sonido
+  cantidad: 1
+- categoria: CONTROL FOH
+  descripcion: Matriz de audio Lake LM44
+  cantidad: 1
+- categoria: CONTROL FOH
+  descripcion: cajas acusticas d&b Y10p
+  cantidad: 2
+- categoria: CONTROL FOH
+  descripcion: amplificacion d&b D20
+  cantidad: 1
+- categoria: ESCENARIO
+  descripcion: YAMAHA CL5
+  cantidad: 1
+- categoria: ESCENARIO
+  descripcion: RIO D 32/24 con switches para funcionamiento en redundante
+  cantidad: 2
+- categoria: ESCENARIO
+  descripcion: SIDEFILL 1ud Y10P +1ud VSUB
+  cantidad: 2
+- categoria: ESCENARIO
+  descripcion: DRUMFIL 1ud M4 + 1ud vsub
+  cantidad: 2
+- categoria: ESCENARIO
+  descripcion: Monitores d&b M4
+  cantidad: 8
+- categoria: ESCENARIO
+  descripcion: Monitor INEAR PSM 1000 SHURE
+  cantidad: 12
+- categoria: ESCENARIO
+  descripcion: 'RACKS COMPUESTOS POR: 3ud D80 +DS10 LK25'
+  cantidad: 2
+- categoria: ESCENARIO
+  descripcion: PATCH pasivo pinanson 48 ch
+  cantidad: 2
+- categoria: MICROFONIA
+  descripcion: sennheiser G4 rango A con petacas
+  cantidad: 12
+- categoria: MICROFONIA
+  descripcion: Shure Axient AD4D G56
+  cantidad: 3
+- categoria: MICROFONIA
+  descripcion: Shure petaca AD1 G56
+  cantidad: 6
+- categoria: MICROFONIA
+  descripcion: Shure Mano AD2 G56 con capsula Sm58
+  cantidad: 6
+- categoria: MICROFONIA
+  descripcion: Shure capsula KSM9
+  cantidad: 2
+- categoria: MICROFONIA
+  descripcion: DPA dFacto para Shure
+  cantidad: 1
+- categoria: MICROFONIA
+  descripcion: Shure KSM8
+  cantidad: 1
+- categoria: MICROFONIA
+  descripcion: DPA 4088 + adaptadres para sistema shure y sennheiser
+  cantidad: 6
+- categoria: MICROFONIA
+  descripcion: Diadema Marck 1301 para sistema sennheiser
+  cantidad: 16
+- categoria: CABLEADO Y OTROS
+  descripcion: PIES DE MICRO, ADPATODRES VARIOS, ETC ETC
+  cantidad: 30
+- categoria: CABLEADO Y OTROS
+  descripcion: CUADROS HOMOLOGADOS GENERAL DE SONIDO, ILUMINACION Y VIDEO
+  cantidad: 1
+- categoria: CABLEADO Y OTROS
+  descripcion: 'CABLES XLR DE DIFERENTES MEDIDAS: 5M, 10M, 15M Y 20 M'
+  cantidad: 90
+- categoria: CABLEADO Y OTROS
+  descripcion: 'CABLES DMX DE DIFERENTES MEDIDAS: 5M, 10M, 15M Y 20 M'
+  cantidad: 100
+- categoria: CABLEADO Y OTROS
+  descripcion: CABLES ESPECIALES DE JACK, CANON, CONVERTIDORES, ETC
+  cantidad: 10
+- categoria: CABLEADO Y OTROS
+  descripcion: CABLEADO PARA EL CORECTO FUNCIONAMIENTO DEL SISTEMA
+  cantidad: 1
+- categoria: CABLEADO Y OTROS
+  descripcion: manguera 4x MADI FOH
+  cantidad: 1
+- categoria: CABLEADO Y OTROS
+  descripcion: manguera 4xRJ45 CAT7 FOH
+  cantidad: 1
+- categoria: CABLEADO Y OTROS
+  descripcion: manguera 1xRJ45 CAT 6 FOH
+  cantidad: 4
+- categoria: ESTRUCTURA
+  descripcion: PUENTES LITEC 11m
+  cantidad: 4
+- categoria: ESTRUCTURA
+  descripcion: PUENTES LITEC 4,5m
+  cantidad: 2
+- categoria: ESTRUCTURA
+  descripcion: MOTORES MOVECAT D8+
+  cantidad: 18
+- categoria: ESTRUCTURA
+  descripcion: CONTROL DE MOTORES VERLINDE
+  cantidad: 1
+- categoria: ESTRUCTURA
+  descripcion: El sistema de Rigging estara con las homologaciones correspondientes
+    y adecuado al peso a soportar
+  cantidad: 1
+- categoria: ESTRUCTURA
+  descripcion: Tarimas 2x1 altura según necesidades
+  cantidad: 10
+- categoria: ILUMINACION
+  descripcion: Mesa de iluminacion GRAND MA3 Full Size
+  cantidad: 1
+- categoria: ILUMINACION
+  descripcion: CEGADORAS 4 LAMPARAS
+  cantidad: 6
+- categoria: ILUMINACION
+  descripcion: PC 1KW FRONTAL Y CALLES
+  cantidad: 4
+- categoria: ILUMINACION
+  descripcion: SGM Q7
+  cantidad: 8
+- categoria: ILUMINACION
+  descripcion: Cañon Robert Julia Arthur 800w led
+  cantidad: 1
+- categoria: ILUMINACION
+  descripcion: Martin Era800
+  cantidad: 8
+- categoria: ILUMINACION
+  descripcion: Moviles Whas ROBE SPIIDER
+  cantidad: 24
+- categoria: ILUMINACION
+  descripcion: Moviles Spot Elation FHX
+  cantidad: 6
+- categoria: ILUMINACION
+  descripcion: Dimmer de 12 canales ETC
+  cantidad: 1
+- categoria: ILUMINACION
+  descripcion: GOBELIN TULL NEGRO
+  cantidad: 1
+- categoria: ILUMINACION
+  descripcion: Maquinas Robe X1 Ft Pro
+  cantidad: 2
+- categoria: ILUMINACION
+  descripcion: Turbina
+  cantidad: 2
+- categoria: ILUMINACION
+  descripcion: Cuadro Alextek toma Powerlock
+  cantidad: 1
+- categoria: ILUMINACION
+  descripcion: SGM Q7 extra suelo
+  cantidad: 11
+- categoria: ILUMINACION
+  descripcion: Moviles Spot Elation HFX extra suelo
+  cantidad: 4
+- categoria: ILUMINACION
+  descripcion: Cableado dmx varios. 5m, 8m, 10m, 25m
+  cantidad: 100
+- categoria: ILUMINACION
+  descripcion: Cableado corriente varios. Zapatillas y alargos
+  cantidad: 50
+- categoria: ILUMINACION
+  descripcion: Cableado varios socapex
+  cantidad: 10
+- categoria: VIDEO
+  descripcion: PANTALLA DE 4X3.5 5.500 NIT RESOLUCION 4,9
+  cantidad: 2
+- categoria: VIDEO
+  descripcion: PANTALLA VIDEO 7X4 5.500 NIT RESOLUCION 4,9
+  cantidad: 1
+- categoria: VIDEO
+  descripcion: SISTEMA RESOLUMEN CON ORDENADOR MAC BOOK PRO
+  cantidad: 1
+- categoria: VIDEO
+  descripcion: CONTROLES DE VIDEO H5
+  cantidad: 1
+- categoria: VIDEO
+  descripcion: CVT4k
+  cantidad: 2
+- categoria: VIDEO
+  descripcion: Fibra 8 hillos
+  cantidad: 1
+- categoria: VIDEO
+  descripcion: Cableado video link RJ45, link corriente
+  cantidad: 200
+- categoria: VIDEO
+  descripcion: Cableado RJ variado. 15m, 20m 25m
+  cantidad: 20
+- categoria: VIDEO
+  descripcion: Cableado socapex variado
+  cantidad: 10
+- categoria: VIDEO
+  descripcion: Pulpo socapex true one
+  cantidad: 6
+- categoria: VIDEO
+  descripcion: Cuadro 63A
+  cantidad: 2
+- categoria: PERSONAL TECNIO
+  descripcion: TECNICO DE PA
+  cantidad: 1
+- categoria: PERSONAL TECNIO
+  descripcion: TECNICO DE MONITORES
+  cantidad: 1
+- categoria: PERSONAL TECNIO
+  descripcion: AUXILIAR DE SONIDO
+  cantidad: 1
+- categoria: PERSONAL TECNIO
+  descripcion: AUXILIAR DE VIDEO
+  cantidad: 1
+- categoria: PERSONAL TECNIO
+  descripcion: AUXILIAR DE ILUMINACION
+  cantidad: 2
+- categoria: NECESIDADES TECNICAS
+  descripcion: TOMAS TRIFASICA R+S+T+N+T DE 63A
+  cantidad: 4
+- categoria: NECESIDADES TECNICAS
+  descripcion: PERSONAS DE CARGA Y DESCARGA
+  cantidad: 8
+- categoria: NECESIDADES TECNICAS
+  descripcion: SEGURIDAD
+  cantidad: 1
+- categoria: NECESIDADES TECNICAS
+  descripcion: APARCAMIENTO PARA VEHICULOS Y ACCESOS
+  cantidad: 1
+
