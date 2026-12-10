@@ -1,0 +1,20 @@
+# Plantilla de Bahia Sound 2027. Rellena shows con:
+#   dossier importar-calendario "CALENDARIO BAHÍA SOUND 2027.xlsx" --riders "CONCIERTOS/ESCENARIO PPAL"
+# y la estética con: dossier tema "ARTE/<cartel 2027>.png" --logo "ARTE/<logo>.png"
+festival: BAHIA SOUND
+edicion: 2027
+ciudad: San Fernando (Cádiz)
+coordinador: Coordinación técnica
+tarima_modulo: [2.0, 1.0]
+tarifa_carga_hora: 13.5
+zonas_aparcamiento:
+  # Plazas por confirmar: pon la capacidad real de cada zona para que avise si se llena.
+  - {nombre: PARKING DE PRODUCCION, plazas: 0}
+  - {nombre: PARKING RAMPA HOTEL, plazas: 0}
+  - {nombre: PARKING TIERRA BAHIA SUR, plazas: 0}
+shows: []
+vehiculos: []
+cargas: []
+gastos: []
+corrientes_festival: []
+dotacion: []

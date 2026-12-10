@@ -551,7 +551,7 @@ def control_vehiculos(evento: Evento, fichas: dict[str, FichaBanda]) -> dict:
         z = zonas.get(zona)
         if z is None:
             avisos.append(f"Zona '{zona}' no definida en zonas_aparcamiento")
-        elif n > z.plazas:
+        elif z.plazas and n > z.plazas:
             avisos.append(f"{dia:%d/%m} zona {zona}: {n} vehículos para {z.plazas} plazas" if dia else
                           f"Zona {zona}: {n} vehículos para {z.plazas} plazas")
     for v in evento.vehiculos:
