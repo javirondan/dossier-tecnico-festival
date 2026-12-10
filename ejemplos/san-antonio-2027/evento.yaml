@@ -1,0 +1,22 @@
+# Plantilla de San Antonio (Carnaval de Cádiz) 2027.
+# Estética: dossier tema "ARTE/<cartel 2027>.png" --logo "ARTE/<logo>.png"
+# Dotación: dossier importar-dotacion "EQUIPAMIENTO/<rider proveedor 2027>.pdf" --proveedor <empresa>
+festival: SAN ANTONIO · CÁDIZ SONORA
+edicion: 2027
+ciudad: Cádiz
+recinto: Plaza de San Antonio
+coordinador: Coordinación técnica
+tarima_modulo: [2.0, 1.0]
+tarimas_disponibles: 10
+tarifa_carga_hora: 13.5
+zonas_aparcamiento:
+  # Plazas por confirmar: pon la capacidad real para que avise si se llena.
+  - {nombre: BACKSTAGE, plazas: 0}
+  - {nombre: MUELLE CIUDAD, plazas: 0}
+  - {nombre: PARKING SANTA BARBARA, plazas: 0}
+shows: []
+vehiculos: []
+cargas: []
+gastos: []
+corrientes_festival: []
+dotacion: []

@@ -1,4 +1,5 @@
 # EJEMPLO DE CALIBRACIÓN: San Antonio (Carnaval de Cádiz) 2026, días 19-21 de febrero.
+# Zonas de aparcamiento reales; plazas de ejemplo (0 = sin confirmar).
 # Datos sacados de "HORARIOS San Antonio 2026.xlsx" y del rider de equipamiento del proveedor.
 # Las fichas de /fichas están hechas a mano a partir de los riders reales para probar la app
 # sin gastar API; en uso normal las crea "python -m dossier extraer-evento evento.yaml".
@@ -22,12 +23,13 @@ shows:
   - {artista: VERA FAUNA, dia: 2026-02-21, prueba_inicio: "19:30", prueba_fin: "20:30", show_inicio: "21:00", show_fin: "22:00", notas: Provisional}
   - {artista: LORI MEYERS, dia: 2026-02-21, prueba_inicio: "15:00", prueba_fin: "19:00", show_inicio: "22:30", show_fin: "00:00", notas: Provisional}
 zonas_aparcamiento:
-  - {nombre: TRASERA ESCENARIO, plazas: 4, admite: [FURGONETA, CAMION, TRAILER]}
-  - {nombre: CALLE ANCHA, plazas: 6}
+  - {nombre: BACKSTAGE, plazas: 4}
+  - {nombre: MUELLE CIUDAD, plazas: 0}
+  - {nombre: PARKING SANTA BARBARA, plazas: 0}
 vehiculos:
-  - {artista: G5, tipo: FURGONETA, matricula: 1234 ABC, llegada: "16:00", zona: TRASERA ESCENARIO, acreditado: true}
-  - {artista: G5, tipo: FURGONETA, matricula: 5678 DEF, llegada: "16:00", zona: TRASERA ESCENARIO}
-  - {artista: TJL, tipo: TRAILER, dia: 2026-02-20, matricula: 9012 GHJ, zona: TRASERA ESCENARIO, acreditado: true, notas: "Proveedor técnico (ejemplo)"}
+  - {artista: G5, tipo: FURGONETA, matricula: 1234 ABC, llegada: "16:00", zona: BACKSTAGE, acreditado: true}
+  - {artista: G5, tipo: FURGONETA, matricula: 5678 DEF, llegada: "16:00", zona: BACKSTAGE}
+  - {artista: TJL, tipo: TRAILER, dia: 2026-02-20, matricula: 9012 GHJ, zona: BACKSTAGE, acreditado: true, notas: "Proveedor técnico (ejemplo)"}
 cargas:
   - dia: 2026-02-19
     concepto: PASTORA SOLER
