@@ -56,3 +56,20 @@ def test_generar(tmp_path):
     assert generar_excel(ev, fichas, tmp_path / "d.xlsx").exists()
     html = generar_html(ev, fichas, tmp_path / "d.html", base=EJEMPLO.parent).read_text()
     assert "Tarimas: sets" in html and "Vehículos" in html and "SFX" in html
+
+
+def test_calendario(tmp_path):
+    from dossier.salidas.calendario import generar_ics
+
+    ev, fichas = cargar_evento(EJEMPLO), cargar_fichas(EJEMPLO)
+    ics = generar_ics(ev, fichas, tmp_path / "c.ics").read_text()
+    assert "SUMMARY:SHOW G5" in ics
+    assert "DTEND;TZID=Europe/Madrid:20260222T000000" in ics  # Lori Meyers acaba a las 00:00 del día siguiente
+
+
+def test_separar_artistas():
+    from dossier.calendario_import import separar_artistas
+
+    assert separar_artistas("BAHÍA SOUND DAY / VIVA SUECIA + SILOÉ + BESMAYA") == ["VIVA SUECIA", "SILOÉ", "BESMAYA"]
+    assert separar_artistas("POOL PARTY") == []
+    assert separar_artistas("FIESTA PURETA: MALAMANERA + TATO + RESIDENTE") == ["MALAMANERA", "TATO"]

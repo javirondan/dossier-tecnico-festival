@@ -33,6 +33,11 @@ ant auth login        # o bien: export ANTHROPIC_API_KEY=...
 5. Generar el dossier: `dossier generar evento.yaml` → `salida/Dossier ... .xlsx` y `.html`
    (el HTML se abre en el navegador y se guarda como PDF con Imprimir).
 
+Calendario: `dossier importar-calendario "CALENDARIO BAHÍA SOUND 2025.xlsx" --riders "CONCIERTOS/ESCENARIO PPAL"`
+convierte el calendario de conciertos en la lista de shows (con su carpeta de riders). `dossier generar`
+crea además un `.ics` con llegadas, pruebas, shows y cargas para importar en Google Calendar; cada evento
+tiene un identificador fijo, así que al volver a importarlo se actualiza en lugar de duplicarse.
+
 Vehículos de empresas locales: `dossier plantilla-vehiculos vehiculos.xlsx --empresa "X" --evento evento.yaml`,
 se envía a la empresa y, cuando vuelve rellena, `dossier importar-vehiculos vehiculos.xlsx`.
 
@@ -49,6 +54,7 @@ se envía a la empresa y, cuando vuelve rellena, `dossier importar-vehiculos veh
 | SFX | Efectos y pirotecnia por banda, con documentación a pedir |
 | CORRIENTES | Tomas del proveedor técnico y de cada banda por día y posición (kVA orientativos) |
 | VEHICULOS | Vehículos por día con matrícula, zona de aparcamiento y acreditación |
+| Calendario .ics | Llegadas, pruebas, shows y turnos de carga por evento |
 | CARGAS / GASTOS | Previsión y real de cargadores, gastos por día y categoría |
 | Una hoja por banda | Checklist técnico tipo BS CHECKLIST con input list |
 

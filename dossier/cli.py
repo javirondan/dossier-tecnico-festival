@@ -78,6 +78,7 @@ def cmd_extraer_evento(a):
 
 def cmd_generar(a):
     from .salidas.excel import generar_excel
+    from .salidas.calendario import generar_ics
     from .salidas.html import generar_html
 
     ruta = Path(a.evento)
@@ -87,7 +88,9 @@ def cmd_generar(a):
     nombre = f"Dossier {ev.festival} {ev.edicion}"
     x = generar_excel(ev, fichas, salida / f"{nombre}.xlsx")
     h = generar_html(ev, fichas, salida / f"{nombre}.html", base=ruta.parent)
-    print(f"Excel: {x}\nDossier: {h}  (ábrelo en el navegador y usa Imprimir > Guardar como PDF)")
+    c = generar_ics(ev, fichas, salida / f"{nombre}.ics")
+    print(f"Excel: {x}\nDossier: {h}  (ábrelo en el navegador y usa Imprimir > Guardar como PDF)\n"
+          f"Calendario: {c}  (impórtalo en Google Calendar: Configuración > Importar)")
 
 
 def cmd_tema(a):
@@ -121,6 +124,14 @@ def cmd_importar_vehiculos(a):
     vs = importar(Path(a.archivo))
     print(yaml.safe_dump({"vehiculos": [v.model_dump(mode="json", exclude_none=True, exclude_defaults=True)
                                         | {"artista": v.artista, "tipo": v.tipo} for v in vs]},
+                         allow_unicode=True, sort_keys=False))
+
+
+def cmd_importar_calendario(a):
+    from .calendario_import import importar_calendario
+
+    shows = importar_calendario(Path(a.archivo), Path(a.riders) if a.riders else None)
+    print(yaml.safe_dump({"shows": [s.model_dump(mode="json", exclude_none=True) for s in shows]},
                          allow_unicode=True, sort_keys=False))
 
 
@@ -164,6 +175,11 @@ def main(argv=None):
     s = sub.add_parser("importar-vehiculos", help="Lee la plantilla rellena y la pasa a YAML para el evento")
     s.add_argument("archivo")
     s.set_defaults(f=cmd_importar_vehiculos)
+
+    s = sub.add_parser("importar-calendario", help="Pasa el calendario de conciertos (Excel) a shows del evento")
+    s.add_argument("archivo")
+    s.add_argument("--riders", help="Carpeta con subcarpetas 'MM-DD ARTISTA' para enlazar riders")
+    s.set_defaults(f=cmd_importar_calendario)
 
     args = p.parse_args(argv)
     args.f(args)
