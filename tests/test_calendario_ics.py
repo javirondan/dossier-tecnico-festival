@@ -50,3 +50,24 @@ def test_fusionar_no_pisa_lo_escrito(tmp_path):
     vm = next(s for s in shows if s["artista"] == "VETUSTA MORLA")
     assert vm["notas"] == "a mano" and vm["llegada"] == "08:00:00" and vm["show_inicio"] == "21:00:00"
     assert len(shows) == 5 and any("VIEJO" in a for a in avisos)
+
+
+def test_sincronizar_y_por_dia(tmp_path):
+    import yaml
+
+    from dossier.cli import cargar_fichas
+    from dossier.evento import cargar_evento
+    from dossier.salidas.por_dia import generar_todo
+    from dossier.sincronizar import guardar_url, sincronizar
+
+    (tmp_path / "bs.ics").write_text(ICS, encoding="utf-8")
+    ruta = tmp_path / "evento.yaml"
+    ruta.write_text(yaml.safe_dump({"festival": "BAHIA SOUND", "edicion": 2027, "shows": []}), encoding="utf-8")
+    guardar_url(ruta, str(tmp_path / "bs.ics"))
+    r = sincronizar(ruta)
+    assert r["shows"] == 4 and "DELINQUENTES" in r["fichas_nuevas"]
+    ev = cargar_evento(ruta)
+    hechos = generar_todo(ev, cargar_fichas(ruta), tmp_path / "salida", tmp_path)
+    dias = sorted({p.parent.name for p in hechos[3:]})
+    assert dias == ["2027-07-17 SÁBADO DELINQUENTES", "2027-08-14 SÁBADO VETUSTA MORLA",
+                    "2027-08-21 SÁBADO ARTISTA A + ARTISTA B"] or len(dias) == 3

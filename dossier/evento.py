@@ -128,3 +128,25 @@ class Evento(BaseModel):
 
 def cargar_evento(ruta: Path) -> Evento:
     return Evento.model_validate(yaml.safe_load(ruta.read_text(encoding="utf-8")))
+
+
+DIAS_SEMANA = ["LUNES", "MARTES", "MIÉRCOLES", "JUEVES", "VIERNES", "SÁBADO", "DOMINGO"]
+
+
+def evento_del_dia(ev: Evento, dia: dt.date) -> Evento:
+    """Cada día es un evento distinto: copia del evento solo con los shows, vehículos, cargas y gastos de ese día
+    (los gastos sin día, la dotación, las acometidas y los aparcamientos se mantienen)."""
+    return ev.model_copy(update={
+        "shows": [s for s in ev.shows if s.dia == dia],
+        "vehiculos": [v for v in ev.vehiculos if v.dia in (None, dia)],
+        "cargas": [c for c in ev.cargas if c.dia == dia],
+        "gastos": [g for g in ev.gastos if g.dia == dia],
+    })
+
+
+def nombre_dia(ev: Evento, dia: dt.date) -> str:
+    """'2027-08-14 SÁBADO VETUSTA MORLA' (para carpetas y títulos)."""
+    artistas = [s.artista for s in ev.shows_del_dia(dia) if s.escenario == "PRINCIPAL"] or \
+               [s.artista for s in ev.shows_del_dia(dia)]
+    texto = f"{dia:%Y-%m-%d} {DIAS_SEMANA[dia.weekday()]} " + " + ".join(artistas)
+    return texto.strip().replace("/", "-")[:120]

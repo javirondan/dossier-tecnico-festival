@@ -9,6 +9,7 @@ import typing
 from pathlib import Path
 
 import yaml
+from ..sincronizar import guardar_url, sincronizar, sincronizar_si_toca, url_calendario
 from flask import Flask, abort, flash, redirect, render_template, request, send_file, url_for
 from pydantic import BaseModel, ValidationError
 
@@ -190,6 +191,20 @@ def ruta_ficha(ruta_ev: Path, artista: str) -> Path:
 
 # ---------------------------------------------------------------- aplicación
 
+def _avisar_sync(r: dict | None) -> None:
+    if not r:
+        return
+    if "error" in r:
+        flash(r["error"])
+        return
+    msg = f"Calendario sincronizado: {r['shows']} shows"
+    if r["fichas_nuevas"]:
+        msg += ". Fichas nuevas: " + ", ".join(r["fichas_nuevas"])
+    flash(msg)
+    for av in r["avisos"]:
+        flash(av)
+
+
 def crear_app(base: Path) -> Flask:
     base = base.resolve()
     app = Flask(__name__)
@@ -228,14 +243,20 @@ def crear_app(base: Path) -> Flask:
     @app.get("/e/<eid>")
     def evento(eid):
         ruta = _ruta(eid, base)
+        _avisar_sync(sincronizar_si_toca(ruta))
         ev, fichas = cargar_evento(ruta), cargar_fichas(ruta)
         estado = []
         for s in sorted(ev.shows, key=lambda s: (s.dia, calculos.minutos(s.show_inicio) or 0)):
             f = fichas.get(s.artista)
             estado.append({"show": s, "ficha": f, "pendientes": len(f.dudas_y_pendientes) if f else None})
         salida = ruta.parent / "salida"
-        archivos = sorted(salida.glob("*")) if salida.exists() else []
-        return render_template("evento.html", eid=eid, ev=ev, estado=estado,
+        archivos = sorted(p for p in salida.glob("*") if p.is_file()) if salida.exists() else []
+        por_dia = {}
+        if (salida / "por dia").exists():
+            for c in sorted((salida / "por dia").iterdir()):
+                if c.is_dir():
+                    por_dia[c.name] = [f.relative_to(salida).as_posix() for f in sorted(c.glob("*")) if f.is_file()]
+        return render_template("evento.html", eid=eid, ev=ev, estado=estado, calendario=url_calendario(ruta), por_dia=por_dia,
                                sugerencias=calculos.sugerencias(ev, fichas),
                                horarios=calculos.revisar_horarios(ev), archivos=archivos)
 
@@ -435,21 +456,28 @@ def crear_app(base: Path) -> Flask:
 
     # ------------------------------------------------ generar
 
+    @app.post("/e/<eid>/calendario")
+    def calendario(eid):
+        ruta = _ruta(eid, base)
+        if url := request.form.get("url", "").strip():
+            guardar_url(ruta, url)
+        try:
+            _avisar_sync(sincronizar(ruta))
+        except Exception as e:
+            flash(f"No se pudo leer el calendario: {e}")
+        return redirect(url_for("evento", eid=eid))
+
     @app.post("/e/<eid>/generar")
     def generar(eid):
-        from ..salidas.calendario import generar_ics
-        from ..salidas.excel import generar_excel
-        from ..salidas.html import generar_html
+        from ..salidas.por_dia import generar_todo
 
         ruta = _ruta(eid, base)
+        _avisar_sync(sincronizar_si_toca(ruta, 0))
         ev, fichas = cargar_evento(ruta), cargar_fichas(ruta)
         salida = ruta.parent / "salida"
-        nombre = f"Dossier {ev.festival} {ev.edicion}"
         try:
-            generar_excel(ev, fichas, salida / f"{nombre}.xlsx")
-            generar_html(ev, fichas, salida / f"{nombre}.html", base=ruta.parent)
-            generar_ics(ev, fichas, salida / f"{nombre}.ics")
-            flash("Dossier generado")
+            generar_todo(ev, fichas, salida, ruta.parent)
+            flash("Dossier generado: uno de temporada y uno por día")
         except PermissionError:
             flash("No se pudo escribir: ¿tienes el Excel abierto? Ciérralo y vuelve a generar")
         return redirect(url_for("evento", eid=eid))

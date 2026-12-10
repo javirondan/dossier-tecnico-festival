@@ -11,10 +11,16 @@
 </div>
 {% endif %}
 
+{% if por_dia %}
+<h2>Por día (cada día es un evento)</h2>
+<table>{% for dia, fs in por_dia.items() %}<tr><td><b>{{ dia }}</b></td><td>{% for f in fs %}<a style="margin-right:1rem" href="{{ url_for('archivo', eid=eid, nombre=f) }}" {% if f.endswith('.html') %}target="_blank"{% endif %}>{{ f.rsplit('.',1)[1]|upper }}</a>{% endfor %}</td></tr>{% endfor %}</table>
+{% endif %}
+
 <h2>Bandas</h2>
 <div class="scroll"><table>
 <tr><th>Día</th><th>Escenario</th><th>Artista</th><th>Prueba</th><th>Show</th><th>Ficha</th><th>Pendientes</th></tr>
 {% for e in estado %}{% set s = e.show %}
+{% if loop.first or e.show.dia != estado[loop.index0 - 1].show.dia %}<tr><th colspan="7" style="text-align:left;background:#eef">{{ dia_corto(s.dia) }}/{{ s.dia.year }}</th></tr>{% endif %}
 <tr><td>{{ dia_corto(s.dia) }}</td><td>{{ s.escenario }}</td>
 <td><a href="{{ url_for('ficha', eid=eid, artista=s.artista) }}"><b>{{ s.artista }}</b></a></td>
 <td>{{ s.prueba_inicio.strftime('%H:%M') if s.prueba_inicio else '' }}{{ ' - ' + s.prueba_fin.strftime('%H:%M') if s.prueba_fin else '' }}</td>
@@ -31,6 +37,15 @@
 
 <h2>Importar</h2>
 <div class="rejilla">
+  <form class="tarjeta" method="post" action="{{ url_for('calendario', eid=eid) }}">
+    <h3>Google Calendar</h3>
+    {% if calendario %}<p class="ok">Enlazado: se sincroniza solo al abrir el evento (cada 5 min) y al generar.</p>
+    <p><button class="btn">Sincronizar ahora</button></p>
+    <label>Cambiar dirección</label>{% else %}<label>Pega la "Dirección secreta en formato iCal" del calendario (Google Calendar → Configuración del calendario → Integrar el calendario)</label>{% endif %}
+    <input type="text" name="url" style="width:100%" placeholder="https://calendar.google.com/calendar/ical/.../basic.ics">
+    {% if not calendario %}<p><button class="btn">Enlazar y sincronizar</button></p>{% endif %}
+    <div class="nota">Título del evento: "BS ARTISTA". En la descripción, opcional: LLEGADA 10:00 / PRUEBA 12:00-13:00 / SHOW 21:20-22:20 / ESCENARIO BEACH. Lo que escribas a mano en la app no se pisa.</div>
+  </form>
   <form class="tarjeta" method="post" enctype="multipart/form-data" action="{{ url_for('importar', eid=eid, tipo='calendario') }}">
     <h3>Calendario de conciertos (Excel)</h3>
     <input type="file" name="archivo" accept=".xlsx">

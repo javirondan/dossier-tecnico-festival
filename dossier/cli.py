@@ -77,20 +77,25 @@ def cmd_extraer_evento(a):
 
 
 def cmd_generar(a):
-    from .salidas.excel import generar_excel
-    from .salidas.calendario import generar_ics
-    from .salidas.html import generar_html
-
     ruta = Path(a.evento)
+    from .sincronizar import sincronizar_si_toca
+
+    if (r := sincronizar_si_toca(ruta, 0)):
+        print(r.get("error") or f"Calendario sincronizado: {r['shows']} shows")
     ev = cargar_evento(ruta)
     fichas = cargar_fichas(ruta)
     salida = Path(a.salida) if a.salida else ruta.parent / "salida"
-    nombre = f"Dossier {ev.festival} {ev.edicion}"
-    x = generar_excel(ev, fichas, salida / f"{nombre}.xlsx")
-    h = generar_html(ev, fichas, salida / f"{nombre}.html", base=ruta.parent)
-    c = generar_ics(ev, fichas, salida / f"{nombre}.ics")
+    from .salidas.por_dia import generar_todo
+
+    hechos = generar_todo(ev, fichas, salida, ruta.parent)
+    x, h, c = hechos[:3]
     print(f"Excel: {x}\nDossier: {h}  (ábrelo en el navegador y usa Imprimir > Guardar como PDF)\n"
           f"Calendario: {c}  (impórtalo en Google Calendar: Configuración > Importar)")
+    dias = sorted({p.parent for p in hechos[3:]})
+    if dias:
+        print(f"Un dossier por día ({len(dias)}) en {salida / 'por dia'}:")
+        for d in dias:
+            print(f"  - {d.name}")
 
 
 def cmd_tema(a):
@@ -136,26 +141,16 @@ def cmd_importar_calendario(a):
 
 
 def cmd_sincronizar_calendario(a):
-    from .calendario_import import fusionar_shows, importar_ics
+    from .sincronizar import guardar_url, sincronizar
 
     ruta = Path(a.evento)
-    texto = ruta.read_text(encoding="utf-8")
-    datos = yaml.safe_load(texto) or {}
-    nuevos = importar_ics(a.calendario, datos.get("edicion"))
-    shows, avisos = fusionar_shows(datos.get("shows") or [], nuevos)
-    datos["shows"] = shows
-    cabecera = "".join(l + "\n" for l in texto.splitlines()[:20] if l.startswith("#"))
-    ruta.write_text(cabecera + yaml.safe_dump(datos, allow_unicode=True, sort_keys=False, width=200), encoding="utf-8")
-    print(f"{len(nuevos)} shows en el calendario; {len(shows)} en el evento")
-    existentes = {slug(k) for k in cargar_fichas(ruta)}
-    for s in shows:
-        if slug(s["artista"]) in existentes:
-            continue
-        ficha = FichaBanda(artista=s["artista"], dudas_y_pendientes=["Falta el rider: buscarlo en el correo o en Drive"])
-        guardar_ficha(ficha, carpeta_fichas(ruta) / f"{slug(s['artista'])}.json")
-        existentes.add(slug(s["artista"]))
-        print(f"- Ficha vacía creada para {s['artista']}")
-    for av in avisos:
+    if a.calendario:
+        guardar_url(ruta, a.calendario)
+    r = sincronizar(ruta)
+    print(f"{r['calendario']} shows en el calendario; {r['shows']} en el evento")
+    for f in r["fichas_nuevas"]:
+        print(f"- Ficha vacía creada para {f}")
+    for av in r["avisos"]:
         print("AVISO:", av)
 
 
@@ -312,7 +307,8 @@ def main(argv=None):
     s = sub.add_parser("sincronizar-calendario",
                        help="Trae los conciertos de un calendario de Google (.ics o dirección secreta iCal) al evento")
     s.add_argument("evento", help="evento.yaml (se actualiza su lista de shows)")
-    s.add_argument("calendario", help="Archivo .ics o URL 'Dirección secreta en formato iCal'")
+    s.add_argument("calendario", nargs="?",
+                   help="Dirección secreta iCal (o .ics). Se guarda en local; luego basta con el evento")
     s.set_defaults(f=cmd_sincronizar_calendario)
 
     s = sub.add_parser("web", help="Abre la interfaz web en el navegador")
