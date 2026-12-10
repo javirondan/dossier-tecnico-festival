@@ -238,10 +238,26 @@ def _texto(msp, texto, pos, alto=0.2, capa="TEXTOS", alin=TextEntityAlignment.MI
 
 
 def _cota(msp, p1, p2, distancia):
-    msp.add_linear_dim(base=((p1[0] + p2[0]) / 2 if p1[1] == p2[1] else p1[0] + distancia,
-                             p1[1] + distancia if p1[1] == p2[1] else (p1[1] + p2[1]) / 2),
-                       p1=p1, p2=p2, angle=0 if p1[1] == p2[1] else 90,
-                       dxfattribs={"layer": "COTAS"}).render()
+    """Cota dibujada con líneas y texto (sin entidad DIMENSION, para máxima compatibilidad con AutoCAD/Vectorworks)."""
+    at = {"layer": "COTAS"}
+    if p1[1] == p2[1]:
+        y = p1[1] + distancia
+        a, b = (p1[0], y), (p2[0], y)
+        msp.add_line(p1, a, dxfattribs=at)
+        msp.add_line(p2, b, dxfattribs=at)
+        medio, rot = ((a[0] + b[0]) / 2, y + 0.15), 0
+    else:
+        x = p1[0] + distancia
+        a, b = (x, p1[1]), (x, p2[1])
+        msp.add_line(p1, a, dxfattribs=at)
+        msp.add_line(p2, b, dxfattribs=at)
+        medio, rot = (x - 0.15, (a[1] + b[1]) / 2), 90
+    msp.add_line(a, b, dxfattribs=at)
+    for q in (a, b):
+        msp.add_line((q[0] - 0.1, q[1] - 0.1), (q[0] + 0.1, q[1] + 0.1), dxfattribs=at)
+    largo = abs(p2[0] - p1[0]) + abs(p2[1] - p1[1])
+    msp.add_text(f"{largo:.2f}", height=0.25, rotation=rot, dxfattribs=at).set_placement(
+        medio, align=TextEntityAlignment.BOTTOM_CENTER)
 
 
 def dibujar_planta(msp, e: EscenarioLayher, nombre_tarima: str):
@@ -352,7 +368,9 @@ def dibujar_alzado(msp, e: EscenarioLayher, origen_y: float):
 
 def generar_dxf(e: EscenarioLayher, destino: Path, bloques_dxf: Path | None = None,
                 mapa_bloques: dict[str, str] | None = None) -> tuple[Path, Material, list[str]]:
-    doc = ezdxf.new("R2018", setup=True)
+    doc = ezdxf.new("R2010")
+    if "DASHED" not in doc.linetypes:
+        doc.linetypes.add("DASHED", pattern=[0.75, 0.5, -0.25], description="Discontinua __ __ __")
     doc.units = ezdxf.units.M
     for capa, color in CAPAS.items():
         if capa not in doc.layers:
