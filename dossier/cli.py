@@ -229,6 +229,16 @@ def cmd_cad_pdf(a):
     print(f"PDF: {generar_pdf(Path(a.dxf), Path(a.salida), a.titulo or Path(a.dxf).stem.upper())}")
 
 
+def cmd_escenario_layplan(a):
+    from .cad.escenario3d import bahia_sound
+    from .cad.escenario_layplan import montar
+
+    destino, cuenta = montar(bahia_sound(), Path(a.piezas), Path(a.salida))
+    print(f"DXF: {destino}")
+    for art, n in sorted(cuenta.items()):
+        print(f"  {n:4d} x {art}")
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(prog="dossier", description="Dossier técnico de festival")
     sub = p.add_subparsers(required=True)
@@ -322,6 +332,11 @@ def main(argv=None):
     s.add_argument("salida")
     s.add_argument("--zona", nargs="*", help='"BACKSTAGE=358,640" coordenadas de cada zona en tu plano')
     s.set_defaults(f=cmd_disposicion)
+
+    s = sub.add_parser("escenario-layplan", help="Monta el escenario de Bahia Sound con piezas LayPLAN reales de otro DXF")
+    s.add_argument("piezas", help="DXF de LayPLAN del que se toman las piezas (p. ej. el de San Antonio)")
+    s.add_argument("salida")
+    s.set_defaults(f=cmd_escenario_layplan)
 
     s = sub.add_parser("cad-pdf", help="PDF con vista 3D, planta, alzados y despiece de un escenario LayPLAN")
     s.add_argument("dxf")
