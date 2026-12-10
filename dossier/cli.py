@@ -141,6 +141,88 @@ def cmd_web(a):
     arrancar(Path(a.carpeta), a.puerto, not a.sin_navegador)
 
 
+def cmd_plano_layher(a):
+    from .cad.layher import Ala, EscenarioLayher, colocar_sets, generar_dxf
+
+    if a.config:
+        e = EscenarioLayher.model_validate(yaml.safe_load(Path(a.config).read_text(encoding="utf-8")) or {})
+    else:
+        e = EscenarioLayher(ancho_m=a.ancho, fondo_m=a.fondo, altura_m=a.altura, modulo=a.modulo,
+                            cubierta=not a.sin_cubierta,
+                            alas=[Ala(lado=l.strip().upper()) for l in (a.alas or "").split(",") if l.strip()])
+    nombre = e.nombre
+    if a.artista:
+        if not a.evento:
+            sys.exit("Para colocar los sets de una banda indica también el evento.yaml")
+        fichas = cargar_fichas(Path(a.evento))
+        f = next((f for k, f in fichas.items() if slug(k) == slug(a.artista)), None)
+        if not f:
+            sys.exit(f"No hay ficha de {a.artista}. Fichas: {', '.join(fichas)}")
+        e.sets = colocar_sets(f.tarimas, f.artista, e)
+        nombre = f"{e.nombre} {f.artista}"
+    e.nombre = nombre
+    mapa = dict(m.split("=", 1) for m in (a.mapa or []))
+    destino = Path(a.salida or f"plano-layher-{slug(nombre)}.dxf")
+    _, mat, usados = generar_dxf(e, destino, Path(a.bloques) if a.bloques else None, mapa)
+    print(f"Plano: {destino}")
+    if usados:
+        print("Bloques importados de tu DXF:", ", ".join(usados))
+    print("Material orientativo (validar con Layher / ingeniero):")
+    for pieza, n in sorted(mat.piezas.items()):
+        print(f"  {n:>4}  {pieza}")
+    for nota in mat.notas:
+        print(f"  * {nota}")
+
+
+def cmd_cad_analizar(a):
+    from .cad.layplan import analizar, describir
+
+    r = analizar(Path(a.dxf))
+    print(r.resumen())
+    print("\nDespiece por referencia Layher (orientativo):")
+    filas = [(art, n, describir(art)) for art, n in r.piezas.most_common()]
+    for art, n, d in filas:
+        print(f"  {n:>5}  {art[:4]}.{art[4:]}  {d}")
+    if a.csv:
+        import csv
+        with open(a.csv, "w", newline="", encoding="utf-8") as f:
+            w = csv.writer(f, delimiter=";")
+            w.writerow(["REFERENCIA", "CANTIDAD", "DESCRIPCION"])
+            w.writerows(filas)
+        print(f"\nCSV: {a.csv}")
+
+
+def cmd_cad_estirar(a):
+    from .cad.layplan import describir, estirar
+
+    r, avisos = estirar(Path(a.dxf), Path(a.salida), a.vanos_x, a.vanos_y, a.eje_x, a.eje_y)
+    print(f"Plano: {a.salida}")
+    print(r.resumen())
+    for av in avisos:
+        print(f"  * {av}")
+
+
+def cmd_cad_biblioteca(a):
+    from .cad.layplan import biblioteca
+
+    n = biblioteca(Path(a.dxf), Path(a.salida), a.extra)
+    print(f"{len(n)} bloques copiados a {a.salida}")
+
+
+def cmd_disposicion(a):
+    from .cad.disposicion import actualizar
+
+    pos = {}
+    for p in a.zona or []:
+        nombre, xy = p.rsplit("=", 1)
+        x, y = xy.split(",")
+        pos[nombre.strip().upper()] = (float(x), float(y))
+    avisos = actualizar(Path(a.dxf), Path(a.salida), cargar_evento(Path(a.evento)), pos)
+    print(f"Plano: {a.salida}")
+    for av in avisos:
+        print(f"  * {av}")
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(prog="dossier", description="Dossier técnico de festival")
     sub = p.add_subparsers(required=True)
@@ -192,6 +274,48 @@ def main(argv=None):
     s.add_argument("--puerto", type=int, default=8765)
     s.add_argument("--sin-navegador", action="store_true")
     s.set_defaults(f=cmd_web)
+
+    s = sub.add_parser("plano-layher", help="Plano DXF de escenario Layher (planta, alzado, sets de banda, material)")
+    s.add_argument("evento", nargs="?", help="evento.yaml (necesario con --artista)")
+    s.add_argument("--artista", help="Coloca los sets de tarimas de esta banda")
+    s.add_argument("--config", help="YAML con el escenario (ancho_m, fondo_m, altura_m, alas, escaleras...)")
+    s.add_argument("--ancho", type=float, default=12.0)
+    s.add_argument("--fondo", type=float, default=10.0)
+    s.add_argument("--altura", type=float, default=1.4)
+    s.add_argument("--modulo", default="EV104", choices=["EV104", "EV86", "EV100"])
+    s.add_argument("--alas", help="IZQUIERDA,DERECHA,TRASERA")
+    s.add_argument("--sin-cubierta", action="store_true")
+    s.add_argument("--bloques", help="DXF tuyo con bloques Layher para reutilizarlos")
+    s.add_argument("--mapa", nargs="*", help="LAYHER_MONTANTE=TuBloque ... para usar tus bloques en lugar de los de la app")
+    s.add_argument("-o", "--salida")
+    s.set_defaults(f=cmd_plano_layher)
+
+    s = sub.add_parser("cad-analizar", help="Mide un escenario de LayPLAN (DXF) y saca su despiece Layher")
+    s.add_argument("dxf")
+    s.add_argument("--csv")
+    s.set_defaults(f=cmd_cad_analizar)
+
+    s = sub.add_parser("cad-estirar", help="Añade vanos a un escenario LayPLAN repitiendo sus vanos centrales")
+    s.add_argument("dxf")
+    s.add_argument("salida")
+    s.add_argument("--vanos-x", type=int, default=0, help="Vanos nuevos de boca")
+    s.add_argument("--vanos-y", type=int, default=0, help="Vanos nuevos de fondo")
+    s.add_argument("--eje-x", type=int, help="Eje que se repite (por defecto el central)")
+    s.add_argument("--eje-y", type=int)
+    s.set_defaults(f=cmd_cad_estirar)
+
+    s = sub.add_parser("cad-biblioteca", help="Copia tus bloques Layher de un DXF a una biblioteca limpia")
+    s.add_argument("dxf")
+    s.add_argument("salida")
+    s.add_argument("--extra", nargs="*", help="Otros bloques a incluir (rampa, escalera...)")
+    s.set_defaults(f=cmd_cad_biblioteca)
+
+    s = sub.add_parser("disposicion", help="Añade al plano de implantación aparcamientos, acometidas y leyenda del evento")
+    s.add_argument("dxf")
+    s.add_argument("evento", help="evento.yaml")
+    s.add_argument("salida")
+    s.add_argument("--zona", nargs="*", help='"BACKSTAGE=358,640" coordenadas de cada zona en tu plano')
+    s.set_defaults(f=cmd_disposicion)
 
     args = p.parse_args(argv)
     args.f(args)

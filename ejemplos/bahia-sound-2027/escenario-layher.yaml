@@ -1,0 +1,14 @@
+nombre: BAHIA SOUND 2027
+ancho_m: 16.56
+fondo_m: 12.42
+altura_m: 1.60
+modulo: EV104
+tipo_cubierta: CASSETTE
+rampa: true
+altura_libre_cubierta_m: 10
+alas:
+  - {lado: IZQUIERDA, vanos_ancho: 2, vanos_fondo: 2, uso: PA / MONITORES}
+  - {lado: DERECHA, vanos_ancho: 2, vanos_fondo: 2, uso: PA / MONITORES}
+  - {lado: TRASERA, vanos_ancho: 6, vanos_fondo: 1, uso: BACKLINE / DIMMERS}
+escaleras:
+  - {lado: IZQUIERDA, posicion: TRASERA}
