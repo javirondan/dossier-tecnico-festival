@@ -12,8 +12,13 @@ zonas_aparcamiento:
   - {nombre: PARKING DE PRODUCCION, plazas: 0}
   - {nombre: PARKING RAMPA HOTEL, plazas: 0}
   - {nombre: PARKING TIERRA BAHIA SUR, plazas: 0}
-shows: []
-vehiculos: []
+shows:
+  # Fechas confirmadas por correo. Añade el resto de fechas aquí o con importar-calendario.
+  - {artista: VETUSTA MORLA, dia: 2027-08-14, notas: "Única banda del día, aforo 7.000. Llegan en sleeper a primera hora. Horarios por cerrar"}
+vehiculos:
+  - {artista: VETUSTA MORLA, tipo: TRAILER, dia: 2027-08-14, notas: "16,50 m. Descarga con carretilla 2.500 kg"}
+  - {artista: VETUSTA MORLA, tipo: TRAILER, dia: 2027-08-14, notas: "16,50 m"}
+  - {artista: VETUSTA MORLA, tipo: NIGHTLINER, dia: 2027-08-14, notas: "Sleeper, ¿necesita corriente?"}
 cargas: []
 gastos: []
 corrientes_festival: []

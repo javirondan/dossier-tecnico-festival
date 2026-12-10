@@ -1,0 +1,102 @@
+{
+  "artista": "VETUSTA MORLA",
+  "version_rider": "Rider 2027 V0 + correo de producción técnica (03/12/2026) + Coordinación RF V0 + Suelo escena V0",
+  "formacion": [],
+  "num_personas_gira": null,
+  "contactos": [],
+  "tecnicos_propios": {
+    "sonido_foh": true, "monitores": true, "luces": true, "video": true, "realizacion": true,
+    "backline": true, "radiofrecuencia": true, "stage_manager": null,
+    "notas": "Llevan controles FOH/MON, micros, cableado e infra de escenario, control de vídeo y realización. Piden coordinador RF del festival para todo el recinto y stage manager de día y de noche"
+  },
+  "escenario_minimo": "Paso libre >= 2,5 m de alto entre muelle y escena. Trasera mínima 5 m de fondo; 32 m2 (8x4) para material recogido",
+  "tarimas": [
+    {"uso": "Control de monitores (DSL)", "ancho_m": 2.0, "fondo_m": 1.0, "alto_cm": 70, "cantidad": 1, "proveedor": "FESTIVAL"},
+    {"uso": "Control de iluminación (FOH, dentro de la estructura)", "ancho_m": 2.0, "fondo_m": 1.0, "alto_cm": 100, "cantidad": 1, "proveedor": "FESTIVAL"},
+    {"uso": "Control de vídeo", "ancho_m": 2.0, "fondo_m": 1.0, "alto_cm": 70, "cantidad": 1, "proveedor": "FESTIVAL"},
+    {"uso": "Control de realización", "ancho_m": 2.0, "fondo_m": 1.0, "alto_cm": 70, "cantidad": 1, "proveedor": "FESTIVAL"},
+    {"uso": "Mesas en carpa de vídeo/REA", "ancho_m": 2.0, "fondo_m": 1.0, "alto_cm": 80, "cantidad": 2, "proveedor": "FESTIVAL", "notas": "Carpa 3x3 negra junto al escenario (no coincide con las 0,70 de arriba: confirmar)"},
+    {"uso": "Tarimas de escena", "ancho_m": 2.0, "fondo_m": 1.0, "alto_cm": null, "cantidad": 1, "proveedor": "ARTISTA", "notas": "Propias, viajan en gira"}
+  ],
+  "sonido": {
+    "mesa_foh": {"descripcion": "Control FOH propio", "cantidad": 1, "proveedor": "ARTISTA"},
+    "mesa_monitores": {"descripcion": "Control de monitores propio", "cantidad": 1, "proveedor": "ARTISTA"},
+    "sistema_pa": "PA del festival. Señal entregada en FOH: AES/EBU + analógico de respaldo, L/R/Sub/Fills. No usan sidefills (fuera de escena si es posible) ni monitores locales",
+    "input_list": [],
+    "monitores": [],
+    "inalambricos": [
+      {"tipo": "IEM", "cantidad": 16, "modelo": "Shure PSM Axient / FM analógico", "rango_frecuencias": "470-636 MHz", "proveedor": "ARTISTA"},
+      {"tipo": "MICRO_MANO", "cantidad": 6, "modelo": "Shure Axient", "rango_frecuencias": "470-636 MHz", "proveedor": "ARTISTA"}
+    ],
+    "mangueras_y_cableado": [
+      "2 x fibra óptica multimodo HMA (FiberFox/Canford) FOH - stage rack DSL",
+      "2 x RJ45 Cat6A apantallado MON-FOH, sin switch",
+      "4 x XLR analógico (2 M + 2 H) MON-FOH",
+      "2 x Ethernet Cat6 FOH - infra iluminación USR (Art-Net al sistema local en USR)",
+      "1 x HDMI control vídeo VM (SL) - pantalla central",
+      "2 x DVI control vídeo VM (SL) - pantallas laterales",
+      "BNC de cada cámara local al control de vídeo VM (25p)"
+    ],
+    "infra_escenario": "Stage rack en DSL. Monitor world + MIDI DSL 3x4 m",
+    "otros": [{"descripcion": "Carpa 3x3 oscura (negra) en FOH para proteger el control del sol en pruebas", "proveedor": "FESTIVAL"}]
+  },
+  "iluminacion": {
+    "trae_show_propio": true,
+    "mesa": {"descripcion": "Control propio en FOH (sobre tarima 2x1 a 1 m)", "cantidad": 1, "proveedor": "ARTISTA"},
+    "equipos": [
+      {"descripcion": "Diseño local tomando como referencia el LD del rider de VM", "proveedor": "FESTIVAL"},
+      {"descripcion": "Trusses de calle con 6 proyectores tipo spot (muy importante)", "cantidad": 6, "proveedor": "FESTIVAL"}
+    ],
+    "floor_pack": [{"descripcion": "Iluminación de suelo propia, infra 2x2 m en USR", "proveedor": "ARTISTA"}],
+    "rigging_puntos": [],
+    "humo": [],
+    "seguimiento": null,
+    "notas": "Confirmar medidas del telón detrás de la pantalla"
+  },
+  "video": {
+    "pantallas": [
+      {"descripcion": "Pantalla upstage 14 x 7 m, cota mínima 10,50 m desde el 0,0 del escenario", "cantidad": 1, "proveedor": "FESTIVAL"},
+      {"descripcion": "Pantallas IMAG 6 x 4 m horizontales", "cantidad": 2, "proveedor": "FESTIVAL"}
+    ],
+    "senal": ["HDMI pantalla central", "2 x DVI laterales", "BNC 25p desde cámaras locales"],
+    "contenido": "Control de vídeo y realización propios, off stage en carpa 3x3 negra junto al escenario",
+    "realizacion_camaras": [
+      {"descripcion": "Cámara en FOH tipo Blackmagic URSA G2 con operador y trípode, en estructura a 1,5 m (tele 35x hasta 39 m, 50x desde 40 m)", "cantidad": 2, "proveedor": "FESTIVAL"},
+      {"descripcion": "PTZ Panasonic AW-UE150 + control AW-RP150 en truss central (cenital)", "cantidad": 1, "proveedor": "FESTIVAL"}
+    ],
+    "notas": "Carpa REA: 2 tarimas 2x1 a 0,80, 4 sillas, luz de trabajo y una toma. Intercom propio"
+  },
+  "backline": [],
+  "sfx": [],
+  "corriente": [
+    {"uso": "Iluminación de suelo (32 kW)", "tipo": "CEE 63A trifásica (3P+N+T)", "cantidad": 1, "ubicacion": "USR"},
+    {"uso": "Vídeo / REA", "tipo": "CEE 32A trifásica (3P+N+T)", "cantidad": 1, "ubicacion": "Ala del lado de la carpa de vídeo"},
+    {"uso": "Sonido escenario", "tipo": "CEE 63A trifásica (3P+N+T)", "cantidad": 1, "ubicacion": "DSL"},
+    {"uso": "Sonido FOH", "tipo": "CEE 32A monofásica (azul)", "cantidad": 2, "ubicacion": "FOH"},
+    {"uso": "FOH varias áreas (1.500 W)", "tipo": "Schuko 16A", "cantidad": 6, "ubicacion": "FOH"}
+  ],
+  "vehiculos": [
+    {"tipo": "TRAILER", "cantidad": 2, "descripcion": "Tráiler 16,50 m", "largo_m": 16.5},
+    {"tipo": "NIGHTLINER", "cantidad": 1, "descripcion": "Sleeper (llegan a primera hora); número sin confirmar"}
+  ],
+  "tiempos": "Descarga 40 min (16 pax + carretillero + 2 electricistas + carretilla). Montaje en escena 90 min (12 pax, PA abierta). Chequeos 60 min. Prueba con banda 60 min. Changeover mínimo 55 min (8 pax). Desmontaje 90 min (18 pax + torero), 35 min para despejar escena. Carga 45 min",
+  "logistica": "2 tráileres de 16,50 m. Muelle para camiones de 1-1,30 m de alto. Carretilla elevadora 2.500 kg con desplazamiento lateral en carga y descarga. Personal de carga dedicado solo a VM",
+  "hospitalidad_resumen": null,
+  "peticiones_especiales": [
+    {"descripcion": "Única banda de la jornada (ciclo de conciertos), aforo 7.000 pax", "categoria": "OTRO"},
+    {"descripcion": "Pantalla upstage 14x7 a cota mínima 10,50 m", "categoria": "VIDEO", "critica": true},
+    {"descripcion": "Trusses de calle con 6 spots", "categoria": "LUCES", "critica": true},
+    {"descripcion": "Coordinador RF del festival; 2 frecuencias de respaldo; mismas frecuencias en prueba y show, 1 h antes y después", "categoria": "SONIDO", "critica": true},
+    {"descripcion": "Barrera antiavalancha en todo el frontal y en frontal/laterales de FOH", "categoria": "ESCENARIO"},
+    {"descripcion": "Paso >= 2,5 m de alto de muelle a escena y muelle 1-1,30 m", "categoria": "LOGISTICA", "critica": true},
+    {"descripcion": "Personal de carga dedicado solo a VM durante carga y descarga", "categoria": "LOGISTICA", "critica": true}
+  ],
+  "dudas_y_pendientes": [
+    "ACCESO: tráileres de 16,50 m y carretilla de 2.500 kg con desplazamiento lateral. Encaja con el puente de 3.000 kg, pero piden paso libre de 2,5 m y muelle de 1-1,30 m",
+    "Enviarles: implantación, distancia FOH-escenario, plano de escenario en DWG, rider de sonido local y proveedor eléctrico",
+    "Ancho de la pantalla de 14 m frente a la boca de 16,56 m y cota de 10,50 m: comprobar con la cubierta (cercha ~13,8)",
+    "Alas: SL monitor world 3x4 + backliner; SR infra luces 2x2 + backliner (alas Bahia Sound 4,14x4,14: cabe justo)",
+    "El rider V0 completo no venía adjunto en el hilo: solo RF y suelo de escena"
+  ],
+  "archivos_fuente": ["Hilo 'Rider Técnico Vetusta Morla 2027- Bahía Sound_14.08_Prod. Técnica'", "VM27_Coordinación RF_V0.pdf", "Vetusta Morla 2027_Suelo Escena_V0.pdf"]
+}
