@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block titulo %}Dossier técnico{% endblock %}</title>
+<style>
+  :root { --p: {{ ev.tema.color_primario if ev else '#1d1d1b' }}; --s: {{ ev.tema.color_secundario if ev else '#e30613' }}; }
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; margin: 0;
+         background: #f4f4f2; color: #1d1d1b; font-size: 14px; }
+  header { background: var(--p); color: #fff; padding: .7rem 1.5rem; display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap; }
+  header a { color: #fff; text-decoration: none; opacity: .9; }
+  header a:hover { opacity: 1; text-decoration: underline; }
+  header .marca { font-weight: 700; font-size: 1.1rem; }
+  nav.sub { background: #fff; border-bottom: 3px solid var(--s); padding: .5rem 1.5rem; display: flex; gap: 1rem; flex-wrap: wrap; }
+  nav.sub a { color: #333; text-decoration: none; padding: .2rem .4rem; border-radius: 4px; }
+  nav.sub a.activo, nav.sub a:hover { background: var(--s); color: #fff; }
+  main { padding: 1.5rem; max-width: 1500px; margin: auto; }
+  h1 { margin: 0 0 1rem; } h2 { margin-top: 2rem; }
+  .tarjeta { background: #fff; border-radius: 8px; padding: 1rem 1.2rem; box-shadow: 0 1px 3px rgba(0,0,0,.08); margin-bottom: 1rem; }
+  .rejilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; }
+  table { border-collapse: collapse; width: 100%; background: #fff; }
+  th { background: #333; color: #fff; text-align: left; font-weight: 600; padding: .4rem; position: sticky; top: 0; }
+  td { border-bottom: 1px solid #e3e3e3; padding: .25rem .4rem; vertical-align: top; white-space: pre-line; }
+  table.edit td { padding: 2px; }
+  table.edit input, table.edit select, table.edit textarea { width: 100%; border: 1px solid #ddd; padding: .3rem; font: inherit; border-radius: 3px; min-width: 70px; }
+  table.edit select { min-width: 125px; }
+  table.edit input[type=checkbox] { width: auto; min-width: 0; }
+  .btn { background: var(--p); color: #fff; border: 0; padding: .5rem 1rem; border-radius: 5px; cursor: pointer; font: inherit; text-decoration: none; display: inline-block; }
+  .btn.sec { background: #fff; color: #333; border: 1px solid #bbb; }
+  .btn.peligro { background: #fff; color: #c00; border: 1px solid #e5b5b5; padding: .2rem .5rem; }
+  .flash { background: #fff7d6; border-left: 5px solid #f1c232; padding: .6rem 1rem; margin-bottom: 1rem; border-radius: 4px; }
+  .chip { display: inline-block; padding: .05rem .45rem; border-radius: 4px; font-size: .8em; font-weight: 600; color: #fff; }
+  .CONFLICTO { background: #c00000; } .RIESGO { background: #c55a11; } .PENDIENTE { background: #b58b00; }
+  .AHORRO { background: #38761d; } .MEJORA { background: #1f4e79; }
+  .ok { color: #2e7d32; font-weight: 600; } .mal { color: #c00000; font-weight: 600; }
+  label { display: block; font-weight: 600; margin: .6rem 0 .2rem; }
+  input[type=text], input[type=number], select, textarea { padding: .4rem; border: 1px solid #ccc; border-radius: 4px; font: inherit; }
+  .nota { color: #666; font-size: .9em; }
+  .scroll { overflow-x: auto; }
+</style>
+</head>
+<body>
+<header>
+  <a class="marca" href="{{ url_for('inicio') }}">Dossier técnico</a>
+  {% if ev %}<span>{{ ev.festival }} {{ ev.edicion }}</span>{% endif %}
+</header>
+{% if ev and eid %}
+<nav class="sub">
+  <a href="{{ url_for('evento', eid=eid) }}" class="{{ 'activo' if request.endpoint == 'evento' }}">Resumen</a>
+  <a href="{{ url_for('datos', eid=eid) }}" class="{{ 'activo' if request.endpoint == 'datos' }}">Datos y estética</a>
+  {% for k, v in secciones.items() %}
+  <a href="{{ url_for('seccion', eid=eid, seccion=k) }}" class="{{ 'activo' if request.view_args and request.view_args.get('seccion') == k }}">{{ v[0] }}</a>
+  {% endfor %}
+</nav>
+{% endif %}
+<main>
+{% with mensajes = get_flashed_messages() %}{% for m in mensajes %}<div class="flash">{{ m }}</div>{% endfor %}{% endwith %}
+{% block contenido %}{% endblock %}
+</main>
+</body>
+</html>

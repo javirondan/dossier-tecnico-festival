@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block contenido %}
+<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem">
+  <h1>{{ ev.festival }} {{ ev.edicion }}</h1>
+  <form method="post" action="{{ url_for('generar', eid=eid) }}"><button class="btn">Generar dossier, Excel y calendario</button></form>
+</div>
+{% if archivos %}
+<div class="tarjeta"><b>Archivos generados:</b>
+  {% for a in archivos %}<a style="margin-left:1rem" href="{{ url_for('archivo', eid=eid, nombre=a.name) }}" {% if a.suffix == '.html' %}target="_blank"{% endif %}>{{ a.suffix[1:]|upper }} · {{ a.name }}</a>{% endfor %}
+  <div class="nota">El dossier HTML se abre en otra pestaña; usa Imprimir → Guardar como PDF. El .ics se importa en Google Calendar (Configuración → Importar).</div>
+</div>
+{% endif %}
+
+<h2>Bandas</h2>
+<div class="scroll"><table>
+<tr><th>Día</th><th>Escenario</th><th>Artista</th><th>Prueba</th><th>Show</th><th>Ficha</th><th>Pendientes</th></tr>
+{% for e in estado %}{% set s = e.show %}
+<tr><td>{{ dia_corto(s.dia) }}</td><td>{{ s.escenario }}</td>
+<td><a href="{{ url_for('ficha', eid=eid, artista=s.artista) }}"><b>{{ s.artista }}</b></a></td>
+<td>{{ s.prueba_inicio.strftime('%H:%M') if s.prueba_inicio else '' }}{{ ' - ' + s.prueba_fin.strftime('%H:%M') if s.prueba_fin else '' }}</td>
+<td>{{ s.show_inicio.strftime('%H:%M') if s.show_inicio else '' }}{{ ' - ' + s.show_fin.strftime('%H:%M') if s.show_fin else '' }}</td>
+<td>{% if e.ficha %}<span class="ok">✓</span>{% elif s.carpeta_riders %}<span class="nota">por leer</span>{% else %}<span class="mal">sin carpeta</span>{% endif %}</td>
+<td>{{ e.pendientes if e.pendientes else '' }}</td></tr>
+{% else %}<tr><td colspan="7">Sin shows todavía: añádelos en <a href="{{ url_for('seccion', eid=eid, seccion='shows') }}">Shows y horarios</a> o importa el calendario.</td></tr>{% endfor %}
+</table></div>
+
+<h2>Sugerencias y avisos</h2>
+<table>{% for sg in sugerencias %}<tr><td style="width:110px"><span class="chip {{ sg.tipo }}">{{ sg.tipo }}</span></td><td style="width:140px">{{ sg.ambito }}</td><td>{{ sg.texto }}</td></tr>{% else %}<tr><td>Sin sugerencias.</td></tr>{% endfor %}
+{% for h in horarios %}<tr><td><span class="chip CONFLICTO">HORARIO</span></td><td></td><td>{{ h }}</td></tr>{% endfor %}
+</table>
+
+<h2>Importar</h2>
+<div class="rejilla">
+  <form class="tarjeta" method="post" enctype="multipart/form-data" action="{{ url_for('importar', eid=eid, tipo='calendario') }}">
+    <h3>Calendario de conciertos (Excel)</h3>
+    <input type="file" name="archivo" accept=".xlsx">
+    <label>Carpeta de riders con subcarpetas "MM-DD ARTISTA" (opcional)</label><input type="text" name="riders" style="width:100%">
+    <p><button class="btn">Importar shows</button></p>
+  </form>
+  <form class="tarjeta" method="post" enctype="multipart/form-data" action="{{ url_for('importar', eid=eid, tipo='dotacion') }}">
+    <h3>Dotación del proveedor técnico (PDF)</h3>
+    <input type="file" name="archivo" accept=".pdf,.txt">
+    <label>Empresa (para sacar sus tomas eléctricas)</label><input type="text" name="proveedor" placeholder="TJL">
+    <p><button class="btn">Importar dotación</button></p>
+  </form>
+  <div class="tarjeta">
+    <h3>Vehículos de empresas locales</h3>
+    <form method="get" action="{{ url_for('plantilla_vehiculos', eid=eid) }}">
+      <label>1. Descarga la plantilla para la empresa</label>
+      <input type="text" name="empresa" placeholder="Nombre de la empresa"> <button class="btn sec">Descargar Excel</button>
+    </form>
+    <form method="post" enctype="multipart/form-data" action="{{ url_for('importar', eid=eid, tipo='vehiculos') }}">
+      <label>2. Sube la plantilla rellena</label>
+      <input type="file" name="archivo" accept=".xlsx"> <button class="btn">Importar vehículos</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

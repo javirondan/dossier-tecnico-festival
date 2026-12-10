@@ -19,7 +19,27 @@ Para leer riders hace falta acceso a la API de Claude, en tu propio Mac (no lo c
 ant auth login        # o bien: export ANTHROPIC_API_KEY=...
 ```
 
-## Uso
+## Interfaz web (lo más cómodo)
+
+```bash
+source .venv/bin/activate
+dossier web "/Users/<tu usuario>/Documents/Eventos"
+```
+
+Se abre el navegador con tus eventos (cada uno es una carpeta con su `evento.yaml`). Desde ahí:
+
+- **Nuevo evento** y **Datos y estética**: colores sacados del cartel, logo, tarimas disponibles, tarifa de cargas.
+- Tablas editables de **shows y horarios**, **vehículos y matrículas** (con zona de aparcamiento), **zonas**,
+  **cargas**, **gastos**, **corrientes del proveedor** y **dotación**.
+- **Importar** calendario de conciertos, dotación del proveedor (PDF) y vehículos de empresas locales
+  (descarga la plantilla, se la mandas y subes la que te devuelvan).
+- **Bandas**: botón para leer sus riders con Claude, ver técnicos y consolas, y editar tarimas por sets,
+  SFX y vehículos del rider.
+- **Generar** dossier, Excel y calendario y descargarlos. Las sugerencias salen en el resumen.
+
+La web solo funciona en tu Mac (127.0.0.1); no se publica en internet.
+
+## Uso por línea de comandos
 
 1. Crea la carpeta de la edición con un `evento.yaml` (copia `ejemplos/san-antonio-2026/evento.yaml`).
    Ahí van los shows con sus horarios y la carpeta de riders de cada banda, la dotación, las tomas

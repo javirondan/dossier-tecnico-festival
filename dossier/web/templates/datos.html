@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block contenido %}
+<h1>Datos y estética</h1>
+<form method="post" class="rejilla">
+  <div class="tarjeta">
+    <h3>Evento</h3>
+    <label>Festival</label><input type="text" name="festival" value="{{ ev.festival }}">
+    <label>Edición</label><input type="number" name="edicion" value="{{ ev.edicion }}">
+    <label>Ciudad</label><input type="text" name="ciudad" value="{{ ev.ciudad or '' }}">
+    <label>Recinto</label><input type="text" name="recinto" value="{{ ev.recinto or '' }}">
+    <label>Coordinación técnica</label><input type="text" name="coordinador" value="{{ ev.coordinador or '' }}">
+    <label>Carpeta del evento (riders, ARTE)</label><input type="text" name="carpeta_base" style="width:100%" value="{{ ev.carpeta_base or '' }}">
+  </div>
+  <div class="tarjeta">
+    <h3>Tarimas y cargas</h3>
+    <label>Tarima estándar (ancho x fondo, m)</label>
+    <input type="text" name="tarima_ancho" size="4" value="{{ ev.tarima_modulo[0] }}"> x <input type="text" name="tarima_fondo" size="4" value="{{ ev.tarima_modulo[1] }}">
+    <label>Tarimas sueltas disponibles</label><input type="number" name="tarimas_disponibles" value="{{ ev.tarimas_disponibles or '' }}">
+    <label>Tarifa cargador (€/hora)</label><input type="text" name="tarifa_carga_hora" value="{{ ev.tarifa_carga_hora }}">
+  </div>
+  <div class="tarjeta">
+    <h3>Estética de la edición</h3>
+    <label>Sacar colores del cartel o post (ruta a la imagen)</label>
+    <input type="text" name="imagen_tema" style="width:100%" placeholder="ARTE/cartel 2027.png">
+    <p class="nota">O ajusta los colores a mano:</p>
+    <label>Primario</label><input type="color" name="color_primario" value="{{ ev.tema.color_primario }}">
+    <label>Secundario</label><input type="color" name="color_secundario" value="{{ ev.tema.color_secundario }}">
+    <label>Fondo</label><input type="color" name="color_fondo" value="{{ ev.tema.color_fondo }}">
+    <label>Texto</label><input type="color" name="color_texto" value="{{ ev.tema.color_texto }}">
+    <label>Tipografía</label><input type="text" name="tipografia" style="width:100%" value="{{ ev.tema.tipografia }}">
+    <label>Logo (ruta a la imagen)</label><input type="text" name="logo" style="width:100%" value="{{ ev.tema.logo or '' }}">
+    <div style="margin-top:1rem;padding:1rem;background:{{ ev.tema.color_primario }};color:#fff;border-bottom:6px solid {{ ev.tema.color_secundario }}">Vista previa de portada</div>
+  </div>
+  <div><button class="btn">Guardar</button></div>
+</form>
+{% endblock %}

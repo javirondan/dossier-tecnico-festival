@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block contenido %}
+<h1>{{ artista }}</h1>
+{% if show %}<p><b>{{ dia_corto(show.dia) }}</b> · {{ show.escenario }} · Carpeta de riders: {{ show.carpeta_riders or 'sin definir' }}</p>{% endif %}
+<form method="post" action="{{ url_for('leer_riders', eid=eid, artista=artista) }}" style="display:inline" onsubmit="this.querySelector('button').textContent='Leyendo riders... (puede tardar un par de minutos)'">
+  <button class="btn">{{ 'Volver a leer riders' if f else 'Leer riders con Claude' }}</button>
+</form>
+{% if not f %}
+<form method="post" action="{{ url_for('ficha_vacia', eid=eid, artista=artista) }}" style="display:inline"><button class="btn sec">Crear ficha a mano</button></form>
+<p class="nota">Leer riders necesita tu acceso a la API de Claude en este Mac (ant auth login).</p>
+{% else %}
+<p class="nota">Fuentes: {{ f.archivos_fuente|join(', ') or '—' }}{% if f.version_rider %} · {{ f.version_rider }}{% endif %}</p>
+
+{% if f.dudas_y_pendientes %}<div class="tarjeta"><h3>Pendiente de confirmar</h3><ul>{% for d in f.dudas_y_pendientes %}<li class="mal">{{ d }}</li>{% endfor %}</ul></div>{% endif %}
+
+<div class="rejilla">
+  <div class="tarjeta"><h3>Técnicos propios</h3>
+  {% set tp = f.tecnicos_propios %}
+  <table>{% for k, v in [('FOH', tp.sonido_foh), ('Monitores', tp.monitores), ('Luces', tp.luces), ('Video', tp.video), ('Realización', tp.realizacion), ('Backline', tp.backline), ('RF', tp.radiofrecuencia), ('Stage manager', tp.stage_manager)] %}
+  <tr><td>{{ k }}</td><td class="{{ 'ok' if v else ('mal' if v == false else '') }}">{{ 'SÍ' if v else ('NO' if v == false else '?') }}</td></tr>{% endfor %}</table>
+  {% if tp.notas %}<p class="nota">{{ tp.notas }}</p>{% endif %}</div>
+  <div class="tarjeta"><h3>Consolas</h3><table>
+    <tr><td>FOH</td><td>{{ f.sonido.mesa_foh.descripcion if f.sonido.mesa_foh else '?' }} <b>{{ f.sonido.mesa_foh.proveedor if f.sonido.mesa_foh else '' }}</b></td></tr>
+    <tr><td>Monitores</td><td>{{ f.sonido.mesa_monitores.descripcion if f.sonido.mesa_monitores else '?' }} <b>{{ f.sonido.mesa_monitores.proveedor if f.sonido.mesa_monitores else '' }}</b></td></tr>
+    <tr><td>Luces</td><td>{{ f.iluminacion.mesa.descripcion if f.iluminacion.mesa else '?' }} <b>{{ f.iluminacion.mesa.proveedor if f.iluminacion.mesa else '' }}</b></td></tr>
+    <tr><td>Mangueras</td><td>{{ f.sonido.mangueras_y_cableado|join('\n') }}</td></tr></table></div>
+  <div class="tarjeta"><h3>Corriente</h3><table>{% for c in f.corriente %}<tr><td>{{ c.cantidad }} x {{ c.tipo }}</td><td>{{ c.uso }}</td><td>{{ c.ubicacion or '' }}</td></tr>{% else %}<tr><td class="nota">No indica</td></tr>{% endfor %}</table></div>
+</div>
+
+{% for k, t in tablas.items() %}
+<h2>{{ t.titulo }}</h2>
+{% set cols = t.cols %}{% set filas = t.filas %}{% set campo = k %}{% set seccion = None %}
+{% set accion = url_for('guardar_tabla_ficha', eid=eid, artista=artista, campo=k) %}
+{% include "_editor.html" %}
+{% endfor %}
+
+<h2>Técnica (como la hoja TECNICA)</h2>
+<table>{% for k, v in tecnica %}{% if v %}<tr><th style="width:200px">{{ k }}</th><td>{{ v }}</td></tr>{% endif %}{% endfor %}</table>
+
+<h2>Lo que pide al festival</h2>
+<table><tr><th>Categoría</th><th>Pide</th><th>Dotación</th><th>Estado</th></tr>
+{% for n in necesidades %}<tr><td>{{ n.categoria }}</td><td>{{ n.pide }}</td><td>{{ n.dotacion }}</td><td class="{{ 'mal' if n.estado == 'POSIBLE EXTRA' }}">{{ n.estado }}</td></tr>{% endfor %}</table>
+
+<h2>Edición avanzada (ficha completa)</h2>
+<details><summary>Ver y editar todo en JSON</summary>
+<form method="post" action="{{ url_for('guardar_json_ficha', eid=eid, artista=artista) }}">
+<textarea name="json" style="width:100%;height:500px;font-family:monospace;font-size:12px">{{ json_ficha }}</textarea>
+<p><button class="btn">Guardar ficha</button></p></form></details>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% set ev = None %}
+{% block contenido %}
+<h1>Eventos</h1>
+<p class="nota">Carpeta: {{ base }}</p>
+<div class="rejilla">
+{% for e in eventos %}
+  <a class="tarjeta" style="text-decoration:none;color:inherit;border-top:6px solid {{ e.ev.tema.color_primario if e.ev else '#999' }}" href="{{ url_for('evento', eid=e.id) }}">
+    {% if e.ev %}<h3 style="margin:.2rem 0">{{ e.ev.festival }} {{ e.ev.edicion }}</h3>
+    <div>{{ e.ev.shows|length }} shows · {{ e.fichas }} fichas de banda</div>
+    {% else %}<h3>{{ e.ruta }}</h3><div class="mal">Error en evento.yaml: {{ e.error }}</div>{% endif %}
+    <div class="nota">{{ e.ruta }}</div>
+  </a>
+{% endfor %}
+</div>
+<div class="tarjeta" style="max-width:520px">
+  <h3>Nuevo evento</h3>
+  <form method="post" action="{{ url_for('nuevo') }}">
+    <label>Festival</label><input type="text" name="festival" required placeholder="BAHIA SOUND">
+    <label>Edición</label><input type="number" name="edicion" required value="2027">
+    <label>Carpeta del evento en Drive (opcional, para riders y ARTE)</label>
+    <input type="text" name="carpeta_base" style="width:100%" placeholder="/Users/.../0 PRODUCCION TECNICA/BAHIA SOUND/BAHIA SOUND 2027">
+    <p><button class="btn">Crear</button></p>
+  </form>
+</div>
+{% endblock %}

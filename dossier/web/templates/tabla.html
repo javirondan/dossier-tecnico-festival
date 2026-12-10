@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block contenido %}
+<h1>{{ titulo }}</h1>
+{% if seccion == 'shows' %}<p class="nota">Horas después de medianoche (00:30) cuentan como parte de la noche del día indicado.</p>{% endif %}
+{% if seccion == 'vehiculos' %}<p class="nota">Una fila por vehículo y día. Categoría: ARTISTA, TECNICO_LOCAL, PROVEEDOR o PRODUCCION. Para un sleeper bus, pon la toma en "Corriente".</p>{% endif %}
+{% include "_editor.html" %}
+{% endblock %}

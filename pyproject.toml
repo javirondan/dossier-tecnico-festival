@@ -12,6 +12,7 @@ dependencies = [
   "python-docx",
   "jinja2",
   "pillow",
+  "flask>=3",
 ]
 
 [project.optional-dependencies]
@@ -28,4 +29,4 @@ build-backend = "setuptools.build_meta"
 include = ["dossier*"]
 
 [tool.setuptools.package-data]
-dossier = ["plantillas/*.j2"]
+dossier = ["plantillas/*.j2", "web/templates/*.html"]

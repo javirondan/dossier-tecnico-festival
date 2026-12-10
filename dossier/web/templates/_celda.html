@@ -1,0 +1,16 @@
+{%- set v = f.get(c.campo, '') if f else '' -%}
+{%- if c.tipo == 'select' -%}
+<select data-campo="{{ c.campo }}">{% if v and v not in c.opciones %}<option selected>{{ v }}</option>{% endif %}{% for o in c.opciones %}<option {{ 'selected' if o == v }}>{{ o }}</option>{% endfor %}</select>
+{%- elif c.tipo == 'check' -%}
+<input type="checkbox" data-campo="{{ c.campo }}" {{ 'checked' if v }}>
+{%- elif c.tipo == 'date' -%}
+<input type="date" data-campo="{{ c.campo }}" value="{{ v }}">
+{%- elif c.tipo == 'time' -%}
+<input type="time" data-campo="{{ c.campo }}" value="{{ v }}">
+{%- elif c.tipo in ('number', 'decimal') -%}
+<input type="text" inputmode="decimal" data-campo="{{ c.campo }}" value="{{ v }}" style="min-width:60px">
+{%- elif c.campo in ('notas', 'documentacion', 'descripcion', 'carpeta_riders', 'tramos', 'tramos_real') -%}
+<textarea data-campo="{{ c.campo }}" rows="1" style="min-width:180px">{{ v }}</textarea>
+{%- else -%}
+<input type="text" data-campo="{{ c.campo }}" value="{{ v }}" {% if c.lista %}list="{{ c.lista }}"{% endif %} style="min-width:{{ '150px' if c.campo in ('artista', 'concepto', 'proveedor', 'uso', 'nombre') else '100px' }}">
+{%- endif -%}

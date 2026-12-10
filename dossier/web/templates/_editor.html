@@ -1,0 +1,42 @@
+{# Editor de tabla genérico. Necesita: cols, filas, accion #}
+{% set tid = 'ed' ~ (seccion or campo or 't') %}
+<form method="post" action="{{ accion }}" onsubmit="return serializar('{{ tid }}', this)">
+<input type="hidden" name="datos">
+<div class="scroll"><table class="edit" id="{{ tid }}">
+<thead><tr>{% for c in cols %}<th>{{ c.etiqueta }}</th>{% endfor %}<th></th></tr></thead>
+<tbody>
+{% for f in filas %}<tr>{% for c in cols %}<td>{% include "_celda.html" %}</td>{% endfor %}<td><button type="button" class="btn peligro" onclick="this.closest('tr').remove()">✕</button></td></tr>{% endfor %}
+</tbody>
+<tfoot style="display:none"><tr>{% set f = {} %}{% for c in cols %}<td>{% include "_celda.html" %}</td>{% endfor %}<td><button type="button" class="btn peligro" onclick="this.closest('tr').remove()">✕</button></td></tr></tfoot>
+</table></div>
+{% if ev %}<datalist id="artistas">{% for s in ev.shows|map(attribute='artista')|unique %}<option value="{{ s }}">{% endfor %}</datalist>{% endif %}
+<p><button type="button" class="btn sec" onclick="nuevaFila('{{ tid }}')">+ Añadir fila</button>
+<button type="button" class="btn sec" onclick="duplicarUltima('{{ tid }}')">Duplicar última</button>
+<button class="btn">Guardar</button></p>
+</form>
+<script>
+function nuevaFila(id) {
+  const t = document.getElementById(id);
+  t.tBodies[0].appendChild(t.tFoot.rows[0].cloneNode(true));
+}
+function duplicarUltima(id) {
+  const t = document.getElementById(id), b = t.tBodies[0];
+  if (!b.rows.length) return nuevaFila(id);
+  const src = b.rows[b.rows.length - 1], copia = src.cloneNode(true);
+  copia.querySelectorAll('[data-campo]').forEach((el, i) => {
+    const o = src.querySelectorAll('[data-campo]')[i];
+    if (el.type === 'checkbox') el.checked = o.checked; else el.value = o.value;
+  });
+  b.appendChild(copia);
+}
+function serializar(id, form) {
+  const filas = [];
+  for (const tr of document.getElementById(id).tBodies[0].rows) {
+    const f = {};
+    tr.querySelectorAll('[data-campo]').forEach(el => f[el.dataset.campo] = el.type === 'checkbox' ? el.checked : el.value);
+    filas.push(f);
+  }
+  form.datos.value = JSON.stringify(filas);
+  return true;
+}
+</script>

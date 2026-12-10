@@ -135,6 +135,12 @@ def cmd_importar_calendario(a):
                          allow_unicode=True, sort_keys=False))
 
 
+def cmd_web(a):
+    from .web.app import arrancar
+
+    arrancar(Path(a.carpeta), a.puerto, not a.sin_navegador)
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(prog="dossier", description="Dossier técnico de festival")
     sub = p.add_subparsers(required=True)
@@ -180,6 +186,12 @@ def main(argv=None):
     s.add_argument("archivo")
     s.add_argument("--riders", help="Carpeta con subcarpetas 'MM-DD ARTISTA' para enlazar riders")
     s.set_defaults(f=cmd_importar_calendario)
+
+    s = sub.add_parser("web", help="Abre la interfaz web en el navegador")
+    s.add_argument("carpeta", nargs="?", default=".", help="Carpeta donde están (o se crean) los eventos")
+    s.add_argument("--puerto", type=int, default=8765)
+    s.add_argument("--sin-navegador", action="store_true")
+    s.set_defaults(f=cmd_web)
 
     args = p.parse_args(argv)
     args.f(args)
