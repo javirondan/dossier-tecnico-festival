@@ -1,0 +1,139 @@
+{
+  "artista": "ORISHAS",
+  "version_rider": "Rider 2026 (SP) + correos de producción (agosto 2026)",
+  "formacion": [],
+  "num_personas_gira": null,
+  "contactos": [],
+  "tecnicos_propios": {
+    "sonido_foh": true,
+    "monitores": false,
+    "luces": false,
+    "video": false,
+    "realizacion": null,
+    "backline": false,
+    "radiofrecuencia": null,
+    "stage_manager": null,
+    "notas": "Sin material propio: todo del festival. El festival pone técnico de monitores (sesión CL5 enviada por la banda) y de luces. Backline Call&Play con 2 técnicos"
+  },
+  "escenario_minimo": null,
+  "tarimas": [
+    {
+      "uso": "DJ",
+      "ancho_m": 2.0,
+      "fondo_m": 1.0,
+      "alto_cm": null,
+      "cantidad": 1,
+      "con_ruedas": false,
+      "proveedor": "FESTIVAL",
+      "notas": "Base compartida con el primer grupo; la tarima superior 2x1 se baja y se vuelve a subir tras el primer concierto"
+    }
+  ],
+  "sonido": {
+    "mesa_foh": null,
+    "mesa_monitores": {
+      "descripcion": "Yamaha CL5 (sesión de la banda)",
+      "cantidad": 1,
+      "proveedor": "FESTIVAL",
+      "notas": null
+    },
+    "sistema_pa": null,
+    "input_list": [],
+    "monitores": [],
+    "inalambricos": [
+      {
+        "tipo": "MICRO_MANO",
+        "cantidad": 2,
+        "modelo": "Shure Axient + SM58",
+        "rango_frecuencias": null,
+        "proveedor": "FESTIVAL"
+      },
+      {
+        "tipo": "MICRO_MANO",
+        "cantidad": 2,
+        "modelo": "Shure SLX",
+        "rango_frecuencias": null,
+        "proveedor": "FESTIVAL"
+      }
+    ],
+    "mangueras_y_cableado": [],
+    "infra_escenario": null,
+    "otros": []
+  },
+  "iluminacion": {
+    "trae_show_propio": false,
+    "mesa": null,
+    "equipos": [],
+    "floor_pack": [],
+    "rigging_puntos": [],
+    "humo": [],
+    "seguimiento": null,
+    "notas": null
+  },
+  "video": {
+    "pantallas": [],
+    "senal": [
+      "HDMI desde el set del DJ a pantalla central"
+    ],
+    "contenido": "El DJ lanza el vídeo de la pantalla central",
+    "realizacion_camaras": [],
+    "notas": null
+  },
+  "backline": [
+    {
+      "descripcion": "Set DJ: 2 Technics SL-1200 MKII + CDJ-2000NXS + Pioneer DJM-S11",
+      "cantidad": 1,
+      "proveedor": "FESTIVAL",
+      "notas": "Call&Play"
+    },
+    {
+      "descripcion": "Percusión: congas, bongó, timbales, cencerro de pie, djembé, floor tom, caja, HH y crash",
+      "cantidad": 1,
+      "proveedor": "FESTIVAL",
+      "notas": "Call&Play"
+    },
+    {
+      "descripcion": "Teclado Nord Stage / Yamaha CK88 + pedal + soporte",
+      "cantidad": 1,
+      "proveedor": "FESTIVAL",
+      "notas": "Call&Play"
+    },
+    {
+      "descripcion": "Trombón Yamaha YSL354 (boquilla la trae el músico)",
+      "cantidad": 1,
+      "proveedor": "FESTIVAL",
+      "notas": "Call&Play"
+    },
+    {
+      "descripcion": "Bajo Fender Jazz Bass + ampli",
+      "cantidad": 1,
+      "proveedor": "FESTIVAL",
+      "notas": "Call&Play"
+    },
+    {
+      "descripcion": "Guitarra Fender Stratocaster",
+      "cantidad": 1,
+      "proveedor": "FESTIVAL",
+      "notas": "Call&Play"
+    },
+    {
+      "descripcion": "Guitarra electroacústica cuerdas de nailon",
+      "cantidad": 2,
+      "proveedor": "FESTIVAL",
+      "notas": "Call&Play"
+    }
+  ],
+  "sfx": [],
+  "corriente": [],
+  "vehiculos": [],
+  "tiempos": "Backline llega 9:30 (4 cargadores para descarga), premontado en trasera. Banda llega 12:00, prueba 13:30-14:30",
+  "logistica": "Backline de Call&Play (2 técnicos, habitación doble)",
+  "hospitalidad_resumen": null,
+  "peticiones_especiales": [],
+  "dudas_y_pendientes": [
+    "Rider completo (38 MB) solo por enlace de iCloud: guardarlo en Drive para que la app lo lea"
+  ],
+  "archivos_fuente": [
+    "Orishas 21.08 (presupuesto Call&Play)",
+    "Hilo 'Orishas / Bahía Sound / Producción'"
+  ]
+}

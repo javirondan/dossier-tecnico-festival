@@ -85,3 +85,15 @@ def test_sleeper_bus_corriente():
     lineas = calculos.cuadro_corrientes(ev, fichas, dt.date(2026, 2, 21))
     assert any(l.quien == "VERA FAUNA" and l.ubicacion == "PARKING" and l.kva == 22.2 for l in lineas)
     assert calculos.sleeper_buses(ev, fichas)[0]["corriente"] == "32A trifásica CEE"
+
+
+def test_cambio_por_escenario_bahia_sound():
+    """Los cambios se miden dentro de cada escenario: el DJ del Beach no cuenta para el principal."""
+    from pathlib import Path
+    from dossier.cli import cargar_fichas
+    from dossier.evento import cargar_evento
+    from dossier.calculos import sugerencias
+    r = Path(__file__).parent.parent / "ejemplos/bahia-sound-2026/evento.yaml"
+    sug = sugerencias(cargar_evento(r), cargar_fichas(r))
+    assert not any(s.tipo == "CONFLICTO" and "min de cambio" in s.texto for s in sug)
+    assert any("PIROTECNIA" in s.texto.upper() or "pirotecnia" in s.texto for s in sug)

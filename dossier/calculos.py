@@ -478,8 +478,11 @@ def sugerencias(evento: Evento, fichas: dict[str, FichaBanda]) -> list[Sugerenci
             add("RIESGO", etq, f"Consolas propias ({', '.join(propias)}) en día compartido: definir split o "
                                "patch, espacio en FOH/SL y que la banda con consola propia pruebe primero")
         # Cambios cortos con show propio
-        orden = sorted(shows, key=lambda s: minutos(s.show_inicio) or 0)
-        for a, b in zip(orden, orden[1:]):
+        pares = []
+        for esc in sorted({s.escenario for s in shows}):
+            orden = sorted((s for s in shows if s.escenario == esc), key=lambda s: minutos(s.show_inicio) or 0)
+            pares += list(zip(orden, orden[1:]))
+        for a, b in pares:
             if a.show_fin and b.show_inicio:
                 gap = minutos(b.show_inicio) - minutos(a.show_fin)
                 fb = fichas.get(b.artista)

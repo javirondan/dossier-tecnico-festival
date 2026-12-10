@@ -1,0 +1,231 @@
+{
+  "artista": "CHAMBAO",
+  "version_rider": "Rider V7 2026 (gira 25 aniversario)",
+  "formacion": [],
+  "num_personas_gira": null,
+  "contactos": [],
+  "tecnicos_propios": {
+    "sonido_foh": true,
+    "monitores": true,
+    "luces": true,
+    "video": false,
+    "realizacion": null,
+    "backline": null,
+    "radiofrecuencia": null,
+    "stage_manager": null,
+    "notas": "Piden 4 cargadores para descarga, montaje y desmontaje"
+  },
+  "escenario_minimo": "Moqueta azul propia 12 x 6 m",
+  "tarimas": [
+    {
+      "uso": "Batería / vientos / teclados",
+      "ancho_m": 2.0,
+      "fondo_m": 2.0,
+      "alto_cm": 20.0,
+      "cantidad": 3,
+      "con_ruedas": true,
+      "proveedor": "FESTIVAL",
+      "notas": "Stage plot dice 20 cm; rider de luces dice 40 cm"
+    }
+  ],
+  "sonido": {
+    "mesa_foh": {
+      "descripcion": "Yamaha DM7 / CL5",
+      "cantidad": 1,
+      "proveedor": "FESTIVAL",
+      "notas": null
+    },
+    "mesa_monitores": {
+      "descripcion": "Yamaha DM7 / CL5",
+      "cantidad": 1,
+      "proveedor": "FESTIVAL",
+      "notas": null
+    },
+    "sistema_pa": null,
+    "input_list": [],
+    "monitores": [],
+    "inalambricos": [],
+    "mangueras_y_cableado": [
+      "XLR mesa PA a mesa luces (SMPTE)",
+      "XLR audio para IEM en mesa de luces",
+      "RJ45 Cat7 para su nodo (Art-Net)"
+    ],
+    "infra_escenario": null,
+    "otros": [
+      {
+        "descripcion": "Canal exclusivo SMPTE en tarima de teclados",
+        "cantidad": 1,
+        "proveedor": "FESTIVAL",
+        "notas": null
+      }
+    ]
+  },
+  "iluminacion": {
+    "trae_show_propio": true,
+    "mesa": {
+      "descripcion": "ChamSys MQ250M/MQ500/MQ500M",
+      "cantidad": 1,
+      "proveedor": "PENDIENTE",
+      "notas": "Si no hay, la trae su técnico con coste"
+    },
+    "equipos": [
+      {
+        "descripcion": "Wash móviles",
+        "cantidad": 20,
+        "proveedor": "FESTIVAL",
+        "notas": null
+      },
+      {
+        "descripcion": "Spot CMY",
+        "cantidad": 10,
+        "proveedor": "FESTIVAL",
+        "notas": null
+      },
+      {
+        "descripcion": "Strobo LED SGM Q-7",
+        "cantidad": 12,
+        "proveedor": "FESTIVAL",
+        "notas": null
+      },
+      {
+        "descripcion": "Cegadora LED WW4",
+        "cantidad": 8,
+        "proveedor": "FESTIVAL",
+        "notas": null
+      }
+    ],
+    "floor_pack": [
+      {
+        "descripcion": "Kinetic LED balls en LX3",
+        "cantidad": 4,
+        "proveedor": "ARTISTA",
+        "notas": null
+      },
+      {
+        "descripcion": "Prolight XBeam 17 a suelo",
+        "cantidad": 6,
+        "proveedor": "ARTISTA",
+        "notas": null
+      },
+      {
+        "descripcion": "Tótems 3 wash",
+        "cantidad": 2,
+        "proveedor": "ARTISTA",
+        "notas": null
+      },
+      {
+        "descripcion": "Marcos LED en tarimas + 6 barras",
+        "cantidad": 3,
+        "proveedor": "ARTISTA",
+        "notas": null
+      },
+      {
+        "descripcion": "Barras LED candilejas",
+        "cantidad": 4,
+        "proveedor": "ARTISTA",
+        "notas": null
+      }
+    ],
+    "rigging_puntos": [
+      "4 kinetic balls en LX3 (corriente + DMX en LX3)"
+    ],
+    "humo": [
+      {
+        "descripcion": "Hazer 2 canales con turbina",
+        "cantidad": 2,
+        "proveedor": "FESTIVAL",
+        "notas": null
+      }
+    ],
+    "seguimiento": null,
+    "notas": "Solo Art-Net/sACN, nunca DMX. Timecode por SMPTE"
+  },
+  "video": {
+    "pantallas": [
+      {
+        "descripcion": "Pantalla LED P2.6 8 x 4,5 m a 2,4 m del suelo",
+        "cantidad": 1,
+        "proveedor": "FESTIVAL",
+        "notas": null
+      },
+      {
+        "descripcion": "Gobelín negro tras pantalla",
+        "cantidad": 1,
+        "proveedor": "FESTIVAL",
+        "notas": null
+      }
+    ],
+    "senal": [
+      "HDMI para visuales"
+    ],
+    "contenido": null,
+    "realizacion_camaras": [],
+    "notas": null
+  },
+  "backline": [
+    {
+      "descripcion": "Cajas de cabezudos (95x88x75 y 80x55x99) guardadas en lateral",
+      "cantidad": 2,
+      "proveedor": "ARTISTA",
+      "notas": null
+    }
+  ],
+  "sfx": [],
+  "corriente": [
+    {
+      "uso": "Backline",
+      "tipo": "16A schuko monofásica (fase separada)",
+      "cantidad": 4,
+      "ubicacion": "Escenario"
+    },
+    {
+      "uso": "Luces propias",
+      "tipo": "CETAC 63A trifásica",
+      "cantidad": 1,
+      "ubicacion": "Tras tarima batería"
+    },
+    {
+      "uso": "Luces propias LX3",
+      "tipo": "16A",
+      "cantidad": 1,
+      "ubicacion": "LX3"
+    }
+  ],
+  "vehiculos": [
+    {
+      "tipo": "FURGONETA",
+      "cantidad": 2,
+      "descripcion": "Furgonetas de gira",
+      "necesita_corriente": false,
+      "corriente_tipo": null,
+      "largo_m": null
+    }
+  ],
+  "tiempos": "1h30 montaje + line check, 1h30 prueba. En BS: montaje 10-12, prueba 12-13",
+  "logistica": "4 cargadores. 3 plazas de parking lo más cerca posible de camerinos",
+  "hospitalidad_resumen": null,
+  "peticiones_especiales": [
+    {
+      "descripcion": "Acometida CETAC 63A trifásica tras batería para su luz",
+      "categoria": "CORRIENTE",
+      "critica": true
+    },
+    {
+      "descripcion": "Moqueta azul 12x6 propia: montarla antes del resto",
+      "categoria": "ESCENARIO",
+      "critica": false
+    },
+    {
+      "descripcion": "Guardar 2 cajas de cabezudos en lateral",
+      "categoria": "ESCENARIO",
+      "critica": false
+    }
+  ],
+  "dudas_y_pendientes": [
+    "Altura tarimas: 20 cm (stage plot) o 40 cm (luces)",
+    "Cuántas tomas schuko exactas (ver power plot)"
+  ],
+  "archivos_fuente": [
+    "Rider Chambao V7 (Gmail)"
+  ]
+}

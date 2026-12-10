@@ -1,0 +1,40 @@
+# EJEMPLO DE CALIBRACIÓN: Bahia Sound 2026, día compartido 21/08/2026.
+# Horarios y datos sacados de los correos de producción (Gmail) y de "Reparto Tarimas.pdf".
+# Fichas hechas a mano desde los riders del correo (sin datos de contacto).
+festival: BAHIA SOUND
+edicion: 2026
+ciudad: San Fernando (Cádiz)
+recinto: Bahía Sound
+coordinador: Coordinación técnica
+tema:
+  color_primario: "#0b4f6c"
+  color_secundario: "#ff6f59"
+  color_fondo: "#ffffff"
+  color_texto: "#14213d"
+tarima_modulo: [2.0, 1.0]
+tarifa_carga_hora: 13.5
+shows:
+  - {artista: CHAMBAO, dia: 2026-08-21, llegada: "10:00", prueba_inicio: "12:00", prueba_fin: "13:00", show_inicio: "21:20", show_fin: "22:20", notas: "Montaje 10:00-12:00"}
+  - {artista: ORISHAS, dia: 2026-08-21, llegada: "12:00", prueba_inicio: "13:30", prueba_fin: "14:30", show_inicio: "23:10", show_fin: "00:20", notas: "Backline Call&Play llega 9:30, premontado en trasera"}
+  - {artista: SKORZO, dia: 2026-08-21, llegada: "15:30", prueba_inicio: "16:30", prueba_fin: "17:30", show_inicio: "00:50", show_fin: "01:50"}
+  - {artista: MARIO DIAZ, dia: 2026-08-21, llegada: "16:30", prueba_inicio: "17:30", prueba_fin: "18:30", show_inicio: "19:50", show_fin: "20:50", notas: "Abre el día"}
+  - {artista: DJ, dia: 2026-08-21, escenario: BEACH, show_inicio: "20:50", show_fin: "21:20"}
+  - {artista: TARAMBANA, dia: 2026-08-21, escenario: BEACH, show_inicio: "22:20", show_fin: "23:10"}
+  - {artista: DJ, dia: 2026-08-21, escenario: BEACH, show_inicio: "00:20", show_fin: "00:50"}
+zonas_aparcamiento:
+  - {nombre: PARKING DE PRODUCCION, plazas: 0}
+  - {nombre: PARKING RAMPA HOTEL, plazas: 0, notas: "Parking de artistas en el Hotel"}
+  - {nombre: PARKING TIERRA BAHIA SUR, plazas: 0}
+vehiculos:
+  - {artista: MARIO DIAZ, tipo: TURISMO, dia: 2026-08-21, llegada: "16:30", zona: PARKING RAMPA HOTEL}
+  - {artista: MARIO DIAZ, tipo: TURISMO, dia: 2026-08-21, llegada: "16:30", zona: PARKING RAMPA HOTEL}
+  - {artista: MARIO DIAZ, tipo: FURGONETA, dia: 2026-08-21, llegada: "16:30", zona: PARKING DE PRODUCCION}
+  - {artista: MARIO DIAZ, tipo: FURGONETA, dia: 2026-08-21, llegada: "16:30", zona: PARKING DE PRODUCCION}
+  - {artista: CALL&PLAY, categoria: PROVEEDOR, tipo: FURGONETA, dia: 2026-08-21, llegada: "09:30", zona: PARKING DE PRODUCCION, notas: "Backline Orishas"}
+cargas:
+  - dia: 2026-08-21
+    concepto: BACKLINE ORISHAS + CHAMBAO
+    personas: 4
+    tramos: [{entrada: "09:30", salida: "13:00"}, {entrada: "22:20", salida: "02:30"}]
+corrientes_festival: []
+dotacion: []

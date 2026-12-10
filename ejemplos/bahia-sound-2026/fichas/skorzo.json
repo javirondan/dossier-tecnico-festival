@@ -1,0 +1,164 @@
+{
+  "artista": "SKORZO",
+  "version_rider": "Rider técnico gira 30 aniversario V1.1 (marzo 2026)",
+  "formacion": [],
+  "num_personas_gira": null,
+  "contactos": [],
+  "tecnicos_propios": {
+    "sonido_foh": true,
+    "monitores": true,
+    "luces": false,
+    "video": false,
+    "realizacion": null,
+    "backline": true,
+    "radiofrecuencia": null,
+    "stage_manager": true,
+    "notas": "Promotor pone técnico de luces, auxiliar de vídeo, auxiliar FOH, 2 técnicos de escenario y 2 cargadores. Mesa de monitores propia si viajan en su vehículo"
+  },
+  "escenario_minimo": null,
+  "tarimas": [
+    {
+      "uso": "Percusión",
+      "ancho_m": 2.0,
+      "fondo_m": 1.0,
+      "alto_cm": 30.0,
+      "cantidad": 3,
+      "con_ruedas": true,
+      "proveedor": "FESTIVAL",
+      "notas": "Unidas, ruedas con freno"
+    },
+    {
+      "uso": "Batería",
+      "ancho_m": 2.0,
+      "fondo_m": 1.0,
+      "alto_cm": 30.0,
+      "cantidad": 3,
+      "con_ruedas": true,
+      "proveedor": "FESTIVAL",
+      "notas": "Unidas, ruedas con freno"
+    }
+  ],
+  "sonido": {
+    "mesa_foh": null,
+    "mesa_monitores": {
+      "descripcion": "Rack de monitores propio",
+      "cantidad": 1,
+      "proveedor": "ARTISTA",
+      "notas": null
+    },
+    "sistema_pa": null,
+    "input_list": [],
+    "monitores": [
+      {
+        "tipo": "Cuña PS15",
+        "cantidad": 1,
+        "mezclas": null,
+        "notas": null
+      }
+    ],
+    "inalambricos": [
+      {
+        "tipo": "IEM",
+        "cantidad": 6,
+        "modelo": null,
+        "rango_frecuencias": null,
+        "proveedor": "FESTIVAL"
+      },
+      {
+        "tipo": "MICRO_MANO",
+        "cantidad": 3,
+        "modelo": "Sennheiser EW500",
+        "rango_frecuencias": null,
+        "proveedor": "FESTIVAL"
+      }
+    ],
+    "mangueras_y_cableado": [],
+    "infra_escenario": null,
+    "otros": []
+  },
+  "iluminacion": {
+    "trae_show_propio": false,
+    "mesa": null,
+    "equipos": [
+      {
+        "descripcion": "Cegadora 4 lámparas",
+        "cantidad": 6,
+        "proveedor": "FESTIVAL",
+        "notas": null
+      }
+    ],
+    "floor_pack": [],
+    "rigging_puntos": [],
+    "humo": [
+      {
+        "descripcion": "Hazer 2 canales con turbina",
+        "cantidad": 2,
+        "proveedor": "FESTIVAL",
+        "notas": null
+      }
+    ],
+    "seguimiento": null,
+    "notas": null
+  },
+  "video": {
+    "pantallas": [
+      {
+        "descripcion": "Pantalla LED P2.6 8 x 3,5 m",
+        "cantidad": 1,
+        "proveedor": "FESTIVAL",
+        "notas": null
+      },
+      {
+        "descripcion": "Gobelín negro 12 x 10 m",
+        "cantidad": 1,
+        "proveedor": "FESTIVAL",
+        "notas": null
+      }
+    ],
+    "senal": [
+      "HDMI en tarima de batería"
+    ],
+    "contenido": null,
+    "realizacion_camaras": [],
+    "notas": null
+  },
+  "backline": [],
+  "sfx": [
+    {
+      "tipo": "SERPENTINA",
+      "descripcion": "Cañones de serpentina propios",
+      "cantidad": 6,
+      "proveedor": "ARTISTA",
+      "posicion": null,
+      "control": null,
+      "operador": null,
+      "documentacion": [],
+      "distancia_seguridad": null,
+      "notas": "Solo si no hay riesgo para público ni medio ambiente"
+    }
+  ],
+  "corriente": [],
+  "vehiculos": [],
+  "tiempos": "Mínimo 2 h montaje + prueba. Batería y percusión quedan montadas de prueba a show sin tocar",
+  "logistica": null,
+  "hospitalidad_resumen": null,
+  "peticiones_especiales": [
+    {
+      "descripcion": "Sets de batería y percusión inalterados desde prueba hasta show",
+      "categoria": "ESCENARIO",
+      "critica": true
+    },
+    {
+      "descripcion": "Tarimas con faldón negro mate",
+      "categoria": "ESCENARIO",
+      "critica": false
+    }
+  ],
+  "dudas_y_pendientes": [
+    "¿Vienen en vehículo propio con rack de monitores? Afecta a mesa de monitores y vehículos",
+    "Permiso de serpentinas en el recinto (limpieza)"
+  ],
+  "archivos_fuente": [
+    "Rider Eskorzo 30 aniversario (Gmail)"
+  ]
+}

@@ -1,0 +1,200 @@
+{
+  "artista": "MARIO DIAZ",
+  "version_rider": "Rider técnico V1.0 (04/07/2026)",
+  "formacion": [],
+  "num_personas_gira": null,
+  "contactos": [],
+  "tecnicos_propios": {
+    "sonido_foh": true,
+    "monitores": false,
+    "luces": null,
+    "video": false,
+    "realizacion": null,
+    "backline": null,
+    "radiofrecuencia": null,
+    "stage_manager": null,
+    "notas": "Sin técnico de monitores: el festival pone técnico de monitores cualificado"
+  },
+  "escenario_minimo": null,
+  "tarimas": [
+    {
+      "uso": "Batería",
+      "ancho_m": 2.0,
+      "fondo_m": 2.0,
+      "alto_cm": 60.0,
+      "cantidad": 2,
+      "con_ruedas": false,
+      "proveedor": "FESTIVAL",
+      "notas": null
+    },
+    {
+      "uso": "Percusión",
+      "ancho_m": 2.0,
+      "fondo_m": 2.0,
+      "alto_cm": 60.0,
+      "cantidad": 2,
+      "con_ruedas": false,
+      "proveedor": "FESTIVAL",
+      "notas": null
+    }
+  ],
+  "sonido": {
+    "mesa_foh": {
+      "descripcion": "DiGiCo Quantum/SD10, Yamaha Rivage/DM7 o Midas HD96",
+      "cantidad": 1,
+      "proveedor": "FESTIVAL",
+      "notas": null
+    },
+    "mesa_monitores": null,
+    "sistema_pa": "108 dB en control, line array (d&b, L-Acoustics, Meyer) + front fill",
+    "input_list": [],
+    "monitores": [
+      {
+        "tipo": "Sidefill con sub",
+        "cantidad": 2,
+        "mezclas": null,
+        "notas": null
+      },
+      {
+        "tipo": "Monitor frente escenario",
+        "cantidad": 2,
+        "mezclas": null,
+        "notas": null
+      }
+    ],
+    "inalambricos": [
+      {
+        "tipo": "IEM",
+        "cantidad": 8,
+        "modelo": "Sennheiser G4 / Shure PSM1000",
+        "rango_frecuencias": null,
+        "proveedor": "FESTIVAL"
+      }
+    ],
+    "mangueras_y_cableado": [
+      "Manguera 6 jack-jack para secuencias a caja de inyección"
+    ],
+    "infra_escenario": null,
+    "otros": [
+      {
+        "descripcion": "SM58 talkback",
+        "cantidad": 1,
+        "proveedor": "FESTIVAL",
+        "notas": null
+      },
+      {
+        "descripcion": "Talkback + intercom",
+        "cantidad": 1,
+        "proveedor": "FESTIVAL",
+        "notas": null
+      }
+    ]
+  },
+  "iluminacion": {
+    "trae_show_propio": false,
+    "mesa": {
+      "descripcion": "GrandMA3 (no admiten otra)",
+      "cantidad": 1,
+      "proveedor": "FESTIVAL",
+      "notas": null
+    },
+    "equipos": [],
+    "floor_pack": [],
+    "rigging_puntos": [],
+    "humo": [
+      {
+        "descripcion": "Hazer con turbina",
+        "cantidad": 4,
+        "proveedor": "FESTIVAL",
+        "notas": null
+      }
+    ],
+    "seguimiento": null,
+    "notas": "Diseño festival busking: wash, spots CMY, estrobos, cegadoras. Piden plano, patch y WYSIWYG"
+  },
+  "video": {
+    "pantallas": [
+      {
+        "descripcion": "Pantalla trasera escalada sin mapping",
+        "cantidad": 1,
+        "proveedor": "FESTIVAL",
+        "notas": null
+      }
+    ],
+    "senal": [
+      "HDMI desde el B-Beat (posición marcada en escenario) a pantalla trasera"
+    ],
+    "contenido": "Visuales propios por HDMI; también en laterales si no hay realización",
+    "realizacion_camaras": [],
+    "notas": null
+  },
+  "backline": [
+    {
+      "descripcion": "Amplificador Fender Deluxe (guitarra)",
+      "cantidad": 1,
+      "proveedor": "PENDIENTE",
+      "notas": "Javi avisó: no hay Fender Deluxe"
+    }
+  ],
+  "sfx": [
+    {
+      "tipo": "PIROTECNIA",
+      "descripcion": "Pirotecnia y efectos lanzados desde la tarima DJ",
+      "cantidad": 1,
+      "proveedor": "PENDIENTE",
+      "posicion": "Tarima DJ",
+      "control": "Independiente del sistema de iluminación",
+      "operador": null,
+      "documentacion": [],
+      "distancia_seguridad": null,
+      "notas": "El rider no dice qué efectos son ni quién los opera"
+    }
+  ],
+  "corriente": [],
+  "vehiculos": [
+    {
+      "tipo": "TURISMO",
+      "cantidad": 2,
+      "descripcion": "Al parking de artistas (Hotel)",
+      "necesita_corriente": false,
+      "corriente_tipo": null,
+      "largo_m": null
+    },
+    {
+      "tipo": "FURGONETA",
+      "cantidad": 2,
+      "descripcion": "Al parking de producción",
+      "necesita_corriente": false,
+      "corriente_tipo": null,
+      "largo_m": null
+    }
+  ],
+  "tiempos": "Llegada 16:30, prueba 17:30-18:30, show 19:50-20:50",
+  "logistica": null,
+  "hospitalidad_resumen": null,
+  "peticiones_especiales": [
+    {
+      "descripcion": "HDMI directo del B-Beat a pantalla trasera, escalado",
+      "categoria": "VIDEO",
+      "critica": true
+    },
+    {
+      "descripcion": "Solo GrandMA3",
+      "categoria": "LUCES",
+      "critica": true
+    },
+    {
+      "descripcion": "Técnico de monitores del festival",
+      "categoria": "SONIDO",
+      "critica": true
+    }
+  ],
+  "dudas_y_pendientes": [
+    "Qué pirotecnia/efectos lanza desde la tarima DJ y quién la opera (documentación, seguro, distancias)",
+    "Javi le pidió 12 IEM; el rider dice 8: confirmar",
+    "Alternativa al Fender Deluxe"
+  ],
+  "archivos_fuente": [
+    "Rider Mario Díaz 2026 (Gmail)"
+  ]
+}
