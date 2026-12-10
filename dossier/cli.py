@@ -135,6 +135,30 @@ def cmd_importar_calendario(a):
                          allow_unicode=True, sort_keys=False))
 
 
+def cmd_sincronizar_calendario(a):
+    from .calendario_import import fusionar_shows, importar_ics
+
+    ruta = Path(a.evento)
+    texto = ruta.read_text(encoding="utf-8")
+    datos = yaml.safe_load(texto) or {}
+    nuevos = importar_ics(a.calendario, datos.get("edicion"))
+    shows, avisos = fusionar_shows(datos.get("shows") or [], nuevos)
+    datos["shows"] = shows
+    cabecera = "".join(l + "\n" for l in texto.splitlines()[:20] if l.startswith("#"))
+    ruta.write_text(cabecera + yaml.safe_dump(datos, allow_unicode=True, sort_keys=False, width=200), encoding="utf-8")
+    print(f"{len(nuevos)} shows en el calendario; {len(shows)} en el evento")
+    existentes = {slug(k) for k in cargar_fichas(ruta)}
+    for s in shows:
+        if slug(s["artista"]) in existentes:
+            continue
+        ficha = FichaBanda(artista=s["artista"], dudas_y_pendientes=["Falta el rider: buscarlo en el correo o en Drive"])
+        guardar_ficha(ficha, carpeta_fichas(ruta) / f"{slug(s['artista'])}.json")
+        existentes.add(slug(s["artista"]))
+        print(f"- Ficha vacía creada para {s['artista']}")
+    for av in avisos:
+        print("AVISO:", av)
+
+
 def cmd_web(a):
     from .web.app import arrancar
 
@@ -284,6 +308,12 @@ def main(argv=None):
     s.add_argument("archivo")
     s.add_argument("--riders", help="Carpeta con subcarpetas 'MM-DD ARTISTA' para enlazar riders")
     s.set_defaults(f=cmd_importar_calendario)
+
+    s = sub.add_parser("sincronizar-calendario",
+                       help="Trae los conciertos de un calendario de Google (.ics o dirección secreta iCal) al evento")
+    s.add_argument("evento", help="evento.yaml (se actualiza su lista de shows)")
+    s.add_argument("calendario", help="Archivo .ics o URL 'Dirección secreta en formato iCal'")
+    s.set_defaults(f=cmd_sincronizar_calendario)
 
     s = sub.add_parser("web", help="Abre la interfaz web en el navegador")
     s.add_argument("carpeta", nargs="?", default=".", help="Carpeta donde están (o se crean) los eventos")

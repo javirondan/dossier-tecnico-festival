@@ -1,0 +1,60 @@
+{
+  "artista": "DELINQUENTES",
+  "version_rider": null,
+  "formacion": [],
+  "num_personas_gira": null,
+  "contactos": [],
+  "tecnicos_propios": {
+    "sonido_foh": null,
+    "monitores": null,
+    "luces": null,
+    "video": null,
+    "realizacion": null,
+    "backline": null,
+    "radiofrecuencia": null,
+    "stage_manager": null,
+    "notas": null
+  },
+  "escenario_minimo": null,
+  "tarimas": [],
+  "sonido": {
+    "mesa_foh": null,
+    "mesa_monitores": null,
+    "sistema_pa": null,
+    "input_list": [],
+    "monitores": [],
+    "inalambricos": [],
+    "mangueras_y_cableado": [],
+    "infra_escenario": null,
+    "otros": []
+  },
+  "iluminacion": {
+    "trae_show_propio": false,
+    "mesa": null,
+    "equipos": [],
+    "floor_pack": [],
+    "rigging_puntos": [],
+    "humo": [],
+    "seguimiento": null,
+    "notas": null
+  },
+  "video": {
+    "pantallas": [],
+    "senal": [],
+    "contenido": null,
+    "realizacion_camaras": [],
+    "notas": null
+  },
+  "backline": [],
+  "sfx": [],
+  "corriente": [],
+  "vehiculos": [],
+  "tiempos": null,
+  "logistica": null,
+  "hospitalidad_resumen": null,
+  "peticiones_especiales": [],
+  "dudas_y_pendientes": [
+    "Falta el rider: buscarlo en el correo o en Drive"
+  ],
+  "archivos_fuente": []
+}

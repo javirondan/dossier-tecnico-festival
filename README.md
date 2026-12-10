@@ -54,6 +54,7 @@ La web solo funciona en tu Mac (127.0.0.1); no se publica en internet.
    (el HTML se abre en el navegador y se guarda como PDF con Imprimir).
 
 Calendario: `dossier importar-calendario "CALENDARIO BAHÍA SOUND 2025.xlsx" --riders "CONCIERTOS/ESCENARIO PPAL"`
+Google Calendar: `dossier sincronizar-calendario evento.yaml "<dirección secreta iCal>"` (añade los shows sin pisar lo escrito y crea fichas vacías para los artistas nuevos)
 convierte el calendario de conciertos en la lista de shows (con su carpeta de riders). `dossier generar`
 crea además un `.ics` con llegadas, pruebas, shows y cargas para importar en Google Calendar; cada evento
 tiene un identificador fijo, así que al volver a importarlo se actualiza en lugar de duplicarse.

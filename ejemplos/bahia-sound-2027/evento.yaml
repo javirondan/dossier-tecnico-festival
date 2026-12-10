@@ -1,24 +1,42 @@
-# Plantilla de Bahia Sound 2027. Rellena shows con:
-#   dossier importar-calendario "CALENDARIO BAHÍA SOUND 2027.xlsx" --riders "CONCIERTOS/ESCENARIO PPAL"
+# Plantilla de Bahia Sound 2027. Los shows salen del Google Calendar "BAHIA SOUND":
+#   dossier sincronizar-calendario evento.yaml "<Dirección secreta en formato iCal del calendario>"
+#   (título "BS ARTISTA"; en la descripción, opcional: LLEGADA 10:00 / PRUEBA 12:00-13:00 / SHOW 21:20-22:20 / ESCENARIO BEACH)
 # y la estética con: dossier tema "ARTE/<cartel 2027>.png" --logo "ARTE/<logo>.png"
 festival: BAHIA SOUND
 edicion: 2027
 ciudad: San Fernando (Cádiz)
 coordinador: Coordinación técnica
-tarima_modulo: [2.0, 1.0]
+tarima_modulo:
+- 2.0
+- 1.0
 tarifa_carga_hora: 13.5
 zonas_aparcamiento:
-  # Plazas por confirmar: pon la capacidad real de cada zona para que avise si se llena.
-  - {nombre: PARKING DE PRODUCCION, plazas: 0}
-  - {nombre: PARKING RAMPA HOTEL, plazas: 0}
-  - {nombre: PARKING TIERRA BAHIA SUR, plazas: 0}
+- nombre: PARKING DE PRODUCCION
+  plazas: 0
+- nombre: PARKING RAMPA HOTEL
+  plazas: 0
+- nombre: PARKING TIERRA BAHIA SUR
+  plazas: 0
 shows:
-  # Fechas confirmadas por correo. Añade el resto de fechas aquí o con importar-calendario.
-  - {artista: VETUSTA MORLA, dia: 2027-08-14, notas: "Única banda del día, aforo 7.000. Llegan en sleeper a primera hora. Horarios por cerrar"}
+- artista: DELINQUENTES
+  dia: '2027-07-17'
+  escenario: PRINCIPAL
+- artista: VETUSTA MORLA
+  dia: 2027-08-14
+  notas: Única banda del día, aforo 7.000. Llegan en sleeper a primera hora. Horarios por cerrar
 vehiculos:
-  - {artista: VETUSTA MORLA, tipo: TRAILER, dia: 2027-08-14, notas: "16,50 m. Descarga con carretilla 2.500 kg"}
-  - {artista: VETUSTA MORLA, tipo: TRAILER, dia: 2027-08-14, notas: "16,50 m"}
-  - {artista: VETUSTA MORLA, tipo: NIGHTLINER, dia: 2027-08-14, notas: "Sleeper, ¿necesita corriente?"}
+- artista: VETUSTA MORLA
+  tipo: TRAILER
+  dia: 2027-08-14
+  notas: 16,50 m. Descarga con carretilla 2.500 kg
+- artista: VETUSTA MORLA
+  tipo: TRAILER
+  dia: 2027-08-14
+  notas: 16,50 m
+- artista: VETUSTA MORLA
+  tipo: NIGHTLINER
+  dia: 2027-08-14
+  notas: Sleeper, ¿necesita corriente?
 cargas: []
 gastos: []
 corrientes_festival: []
