@@ -305,6 +305,14 @@ def hoja_vehiculos(wb, evento, fichas, est):
         ws.cell(fila, 5).font = Font(bold=True, color="C00000")
         fila += 1
     fila += 1
+    buses = calculos.sleeper_buses(evento, fichas)
+    if buses:
+        _cabecera(ws, fila, ["DÍA", "SLEEPER BUS", "CANT.", "CORRIENTE (SHORE POWER)", "MATRÍCULA", "ZONA"], est, sub=True)
+        for b in buses:
+            fila += 1
+            _fila(ws, fila, [b["dia"].strftime("%d/%m") if b["dia"] else "", b["artista"], b["cantidad"],
+                             b["corriente"], b["matricula"], b["zona"]])
+        fila += 2
     if evento.zonas_aparcamiento:
         _cabecera(ws, fila, ["ZONA", "PLAZAS", "ADMITE", "OCUPACIÓN POR DÍA"], est, sub=True)
         for z in evento.zonas_aparcamiento:
@@ -422,8 +430,10 @@ def hoja_ficha(wb, ficha: FichaBanda, est):
     seccion("7) CORRIENTE", [("Acometidas", "\n".join(f"{c.cantidad} x {c.tipo} · {c.uso} · {c.ubicacion or ''}"
                                                       for c in ficha.corriente))])
     seccion("8) LOGÍSTICA Y HOSPITALIDAD", [("Vehículos (rider)", "\n".join(
-        f"{v.cantidad} x {v.tipo.lower()}" + (f" ({v.descripcion})" if v.descripcion else "")
-        + (" · necesita corriente" if v.necesita_corriente else "") for v in ficha.vehiculos)),
+        f"{v.cantidad} x {'sleeper bus' if v.tipo == 'NIGHTLINER' else v.tipo.lower()}"
+        + (f" ({v.descripcion})" if v.descripcion else "")
+        + (f" · corriente {v.corriente_tipo or 'sin especificar'}" if v.necesita_corriente else "")
+        for v in ficha.vehiculos)),
                                             ("Logística", ficha.logistica), ("Hospitalidad", ficha.hospitalidad_resumen)])
     seccion("9) PETICIONES Y PENDIENTES", [("Peticiones", "\n".join(("❗ " if p.critica else "") + p.descripcion
                                                                     for p in ficha.peticiones_especiales)),

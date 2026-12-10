@@ -73,7 +73,8 @@ def generar_html(evento: Evento, fichas: dict[str, FichaBanda], destino: Path, b
         hoy=dt.date.today().strftime("%d/%m/%Y"), horarios=horarios,
         avisos_horario=calculos.revisar_horarios(evento), planes=calculos.plan_tarimas(evento, fichas),
         modulo="{:g}x{:g}".format(*evento.tarima_modulo), cargas=calculos.resumir_cargas(evento),
-        gastos=gastos, categorias=sorted({c for d in gastos.values() for c in d}), fichas=lista, corrientes=corrientes, convivencia=convivencia, sfx=sfx, vehiculos=calculos.control_vehiculos(evento, fichas), sugerencias=calculos.sugerencias(evento, fichas),
+        gastos=gastos, categorias=sorted({c for d in gastos.values() for c in d}), fichas=lista, corrientes=corrientes, convivencia=convivencia, sfx=sfx, vehiculos=calculos.control_vehiculos(evento, fichas),
+        buses=calculos.sleeper_buses(evento, fichas), sugerencias=calculos.sugerencias(evento, fichas),
         columnas_conv=calculos.COLUMNAS_CONVIVENCIA)
     destino.parent.mkdir(parents=True, exist_ok=True)
     destino.write_text(html, encoding="utf-8")

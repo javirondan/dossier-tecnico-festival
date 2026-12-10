@@ -87,6 +87,7 @@ class Vehiculo(BaseModel):
     llegada: Optional[dt.time] = None
     salida: Optional[dt.time] = None
     zona: Optional[str] = Field(None, description="Zona de aparcamiento asignada")
+    corriente_tipo: Optional[str] = Field(None, description="Shore power del sleeper bus: '32A trifásica'...")
     acreditado: bool = False
     notas: Optional[str] = None
 

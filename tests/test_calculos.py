@@ -73,3 +73,15 @@ def test_separar_artistas():
     assert separar_artistas("BAHÍA SOUND DAY / VIVA SUECIA + SILOÉ + BESMAYA") == ["VIVA SUECIA", "SILOÉ", "BESMAYA"]
     assert separar_artistas("POOL PARTY") == []
     assert separar_artistas("FIESTA PURETA: MALAMANERA + TATO + RESIDENTE") == ["MALAMANERA", "TATO"]
+
+
+def test_sleeper_bus_corriente():
+    from dossier.modelos import FichaBanda, VehiculoRider
+
+    ev = cargar_evento(EJEMPLO)
+    fichas = cargar_fichas(EJEMPLO)
+    fichas["VERA FAUNA"] = FichaBanda(artista="VERA FAUNA", vehiculos=[
+        VehiculoRider(tipo="NIGHTLINER", necesita_corriente=True, corriente_tipo="32A trifásica CEE")])
+    lineas = calculos.cuadro_corrientes(ev, fichas, dt.date(2026, 2, 21))
+    assert any(l.quien == "VERA FAUNA" and l.ubicacion == "PARKING" and l.kva == 22.2 for l in lineas)
+    assert calculos.sleeper_buses(ev, fichas)[0]["corriente"] == "32A trifásica CEE"

@@ -306,8 +306,24 @@ def cuadro_corrientes(evento: Evento, fichas: dict[str, FichaBanda], dia: dt.dat
             k = kva_toma(a.tipo)
             lineas.append(LineaCorriente(_ubic(a.ubicacion), a.tipo, a.cantidad, a.uso, a.proveedor,
                                          k * a.cantidad if k else None))
+    # Sleeper bus / vehículos con shore power: los registrados mandan; si no, lo que dice el rider.
+    con_registro = set()
+    for v in evento.vehiculos:
+        vdia = v.dia or next((s.dia for s in evento.shows if s.artista == v.artista), None)
+        if vdia == dia and v.corriente_tipo:
+            con_registro.add(v.artista)
+            k = kva_toma(v.corriente_tipo)
+            lineas.append(LineaCorriente(f"PARKING {v.zona or 'SIN ZONA'}", v.corriente_tipo, 1,
+                                         f"{v.tipo} {v.matricula or ''}".strip(), v.artista, k))
     for s in evento.shows_del_dia(dia):
         f = fichas.get(s.artista)
+        if f and s.artista not in con_registro:
+            for vr in f.vehiculos:
+                if vr.necesita_corriente:
+                    tipo = vr.corriente_tipo or "SIN ESPECIFICAR"
+                    k = kva_toma(tipo)
+                    lineas.append(LineaCorriente("PARKING", tipo, vr.cantidad, f"{vr.tipo} (shore power)", s.artista,
+                                                 k * vr.cantidad if k else None))
         for c in (f.corriente if f else []):
             k = kva_toma(c.tipo)
             lineas.append(LineaCorriente(_ubic(c.ubicacion), c.tipo, c.cantidad, c.uso, s.artista,
@@ -532,7 +548,9 @@ def control_vehiculos(evento: Evento, fichas: dict[str, FichaBanda]) -> dict:
         for vr in f.vehiculos:
             pedidos[vr.tipo] += vr.cantidad
             if vr.necesita_corriente:
-                avisos.append(f"{art}: {vr.tipo.lower()} necesita corriente (shore power) en el aparcamiento")
+                avisos.append(f"{art}: {vr.tipo.lower()} necesita corriente (shore power"
+                              + (f" {vr.corriente_tipo}" if vr.corriente_tipo else ", falta saber amperaje y fases")
+                              + ") → aparcarlo en zona con toma")
         reg = defaultdict(int)
         for v in registrados.get(art, []):
             reg[v.tipo.upper()] += 1
@@ -560,3 +578,20 @@ def control_vehiculos(evento: Evento, fichas: dict[str, FichaBanda]) -> dict:
             avisos.append(f"{v.artista} {v.tipo} {v.matricula or ''}: la zona {z.nombre} no admite {v.tipo.lower()}")
     return {"vehiculos": sorted(evento.vehiculos, key=lambda v: (str(v.dia or show_dia.get(v.artista)), v.artista)),
             "pendientes": pendientes, "ocupacion": dict(ocupacion), "avisos": avisos, "show_dia": show_dia}
+
+
+
+def sleeper_buses(evento: Evento, fichas: dict[str, FichaBanda]) -> list[dict]:
+    """Bandas con sleeper bus / nightliner, con su necesidad de corriente."""
+    res = []
+    show_dia = {s.artista: s.dia for s in evento.shows}
+    for art, f in fichas.items():
+        for vr in f.vehiculos:
+            if vr.tipo == "NIGHTLINER":
+                reg = [v for v in evento.vehiculos if v.artista == art and v.tipo.upper() in ("NIGHTLINER", "SLEEPER BUS")]
+                res.append({"artista": art, "dia": show_dia.get(art), "cantidad": vr.cantidad,
+                            "corriente": (reg[0].corriente_tipo if reg and reg[0].corriente_tipo else vr.corriente_tipo)
+                            or ("SÍ, sin especificar" if vr.necesita_corriente else "NO / no lo indica"),
+                            "matricula": ", ".join(v.matricula or "FALTA" for v in reg) or "SIN REGISTRAR",
+                            "zona": ", ".join(v.zona or "SIN ZONA" for v in reg) or ""})
+    return sorted(res, key=lambda x: (str(x["dia"]), x["artista"]))

@@ -27,8 +27,8 @@ Rellena la ficha con lo que piden los documentos adjuntos:
   backline, RF, stage manager) a partir de la lista de contactos y del texto. Si no está claro, déjalo vacío.
 - SFX y pirotecnia: cada efecto con tipo, cantidad, posición, quién lo aporta y opera, cómo se controla \
   y qué documentación aportan (certificados, MSDS, plan de prevención, carnet de experto, seguro).
-- Vehículos: cuántos y de qué tipo trae la banda (furgonetas, camión, tráiler, nightliner...) y si piden \
-  corriente para ellos. Si el rider da matrículas, ponlas en la descripción.
+- Vehículos: cuántos y de qué tipo trae la banda (furgonetas, camión, tráiler, sleeper bus/nightliner...). \
+  Para sleeper bus o nightliner anota si piden corriente (shore power), con amperaje y si es mono o trifásica. Si el rider da matrículas, ponlas en la descripción.
 - Corriente: cada acometida que pidan, con amperaje y posición.
 - En dudas_y_pendientes anota contradicciones entre documentos, datos que faltan para producir el show \
   (alturas de tarima, número de mezclas, etc.) y versiones antiguas del rider.

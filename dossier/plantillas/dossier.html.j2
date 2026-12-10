@@ -111,6 +111,8 @@
 <td>{{ v.llegada.strftime('%H:%M') if v.llegada else '' }}</td><td class="{{ '' if v.zona else 'aviso' }}">{{ v.zona or 'SIN ASIGNAR' }}</td><td>{{ 'SÍ' if v.acreditado else 'NO' }}</td></tr>{% endfor %}
 {% for p in vehiculos.pendientes %}<tr><td>{{ p.dia.strftime('%d/%m') if p.dia else '' }}</td><td>{{ p.artista }}</td><td>ARTISTA</td><td>{{ p.tipo }}</td><td class="aviso" colspan="5">Por registrar: {{ p.pedidos - p.registrados }} (según rider)</td></tr>{% endfor %}
 </table>
+{% if buses %}<h3>Sleeper bus</h3><table><tr><th>Día</th><th>Banda</th><th>Cant.</th><th>Corriente (shore power)</th><th>Matrícula</th><th>Zona</th></tr>
+{% for b in buses %}<tr><td>{{ b.dia.strftime('%d/%m') if b.dia else '' }}</td><td>{{ b.artista }}</td><td>{{ b.cantidad }}</td><td>{{ b.corriente }}</td><td>{{ b.matricula }}</td><td>{{ b.zona }}</td></tr>{% endfor %}</table>{% endif %}
 {% for a in vehiculos.avisos %}<p class="aviso">⚠ {{ a }}</p>{% endfor %}
 
 <h2>Cargas y gastos</h2>

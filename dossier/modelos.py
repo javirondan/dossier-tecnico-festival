@@ -128,10 +128,13 @@ class TecnicosPropios(BaseModel):
 
 class VehiculoRider(BaseModel):
     """Vehículo que el rider dice que trae la banda."""
-    tipo: Literal["TURISMO", "FURGONETA", "CAMION", "TRAILER", "NIGHTLINER", "SPLITTER", "OTRO"]
+    tipo: Literal["TURISMO", "FURGONETA", "CAMION", "TRAILER", "NIGHTLINER", "SPLITTER", "OTRO"] = Field(
+        description="NIGHTLINER = sleeper bus / autobús cama")
     cantidad: int = 1
     descripcion: Optional[str] = Field(None, description="Ej. 'tráiler 13,6 m', 'furgoneta 9 plazas'")
-    necesita_corriente: bool = Field(False, description="Shore power para nightliner, etc.")
+    necesita_corriente: bool = Field(False, description="Shore power para nightliner/sleeper bus, etc.")
+    corriente_tipo: Optional[str] = Field(None, description="Toma que pide: '32A trifásica CEE', '16A monofásica'...")
+    largo_m: Optional[float] = None
 
 
 class Peticion(BaseModel):
