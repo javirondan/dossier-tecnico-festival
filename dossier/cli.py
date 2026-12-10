@@ -223,6 +223,12 @@ def cmd_disposicion(a):
         print(f"  * {av}")
 
 
+def cmd_cad_pdf(a):
+    from .cad.vista3d import generar_pdf
+
+    print(f"PDF: {generar_pdf(Path(a.dxf), Path(a.salida), a.titulo or Path(a.dxf).stem.upper())}")
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(prog="dossier", description="Dossier técnico de festival")
     sub = p.add_subparsers(required=True)
@@ -316,6 +322,12 @@ def main(argv=None):
     s.add_argument("salida")
     s.add_argument("--zona", nargs="*", help='"BACKSTAGE=358,640" coordenadas de cada zona en tu plano')
     s.set_defaults(f=cmd_disposicion)
+
+    s = sub.add_parser("cad-pdf", help="PDF con vista 3D, planta, alzados y despiece de un escenario LayPLAN")
+    s.add_argument("dxf")
+    s.add_argument("salida")
+    s.add_argument("--titulo")
+    s.set_defaults(f=cmd_cad_pdf)
 
     args = p.parse_args(argv)
     args.f(args)

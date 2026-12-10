@@ -94,6 +94,7 @@ Todo lo estructural es **orientativo**: el plano y el despiece definitivos los v
 | `python -m dossier plano-layher --config escenario.yaml -o plano.dxf` | Escenario Layher en 2D (planta, alzado, cubierta Keder o Cassette esquemática, rampa, alas, trasera) con material orientativo. Con `evento.yaml --artista G5` coloca los sets de tarimas de la banda. `--bloques tu.dxf --mapa LAYHER_MONTANTE=TuBloque` usa tus bloques. |
 | `python -m dossier cad-analizar escenario_layplan.dxf --csv despiece.csv` | Lee un escenario 3D de LayPLAN: rejilla, alturas y despiece por referencia Layher. |
 | `python -m dossier cad-estirar origen.dxf destino.dxf --vanos-x 2 --vanos-y 1` | Añade vanos a un escenario LayPLAN repitiendo los vanos centrales, con tus mismos bloques 3D. |
+| `python -m dossier cad-pdf escenario.dxf escenario.pdf --titulo "BAHIA SOUND 2027"` | PDF con vista 3D alámbrica, planta, alzados y despiece de un escenario LayPLAN. |
 | `python -m dossier cad-biblioteca origen.dxf biblioteca.dxf --extra rampa escalera` | Copia tus bloques Layher a un DXF limpio. |
 | `python -m dossier disposicion implantacion.dxf evento.yaml salida.dxf --zona "BACKSTAGE=358,640"` | Añade al plano de implantación capas del año con aparcamientos (y vehículos por zona), acometidas y leyenda. No toca lo que ya hay. |
 
